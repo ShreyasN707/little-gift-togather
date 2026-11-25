@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { useEffect, useState, use, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, PenLine } from "lucide-react";
 import { themes, letterStyles } from "@/lib/themes";
 import { EnvelopeCard } from "@/components/EnvelopeCard";
 import { MemoryPuzzle } from "@/components/puzzles/MemoryPuzzle";
@@ -47,65 +48,7 @@ const DEFAULT_DEMO: LetterState = {
   occasion: "Royal Victorian Dispatch (1890)",
 };
 
-export default function ViewPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = use(params);
-  const id = resolvedParams?.id;
-
-  const [state, setState] = useState<LetterState | null>(null);
-  const [scene, setScene] = useState<"intro" | "envelope" | "puzzle" | "reveal">("intro");
-  const [envelopeOpen, setEnvelopeOpen] = useState(false);
-  const [gamePopped, setGamePopped] = useState(false);
-  const [popcornParticles, setPopcornParticles] = useState<
-    { id: number; x: number; y: number; scale: number; rot: number; symbol: string; color: string }[]
-  >([]);
-  const [mounted, setMounted] = useState(false);
-  const [emberSparks, setEmberSparks] = useState<{ id: number; x: number; y: number }[]>([]);
-
-  useEffect(() => {
-    setMounted(true);
-    if (typeof window !== "undefined") {
-      // 1. Check URL hash fallback
-      if (window.location.hash.startsWith("#data=")) {
-        try {
-          const raw = window.location.hash.replace("#data=", "");
-          const decoded = JSON.parse(decodeURIComponent(atob(raw)));
-          setState(decoded);
-          return;
-        } catch (e) {
-          console.error("Failed to parse hash state", e);
-        }
-      }
-
-      // 2. Check local preview
-      if (id === "preview") {
-        const stored = localStorage.getItem("little_gift_preview");
-        if (stored) {
-          try {
-            setState(JSON.parse(stored));
-            return;
-          } catch {}
-        }
-      }
-
-      // 3. Fetch from bytebin or fallback to vintage demo
-      if (id && id !== "demo") {
-        fetch(`https://bytebin.lucko.me/${id}`)
-          .then((res) => {
-            if (!res.ok) throw new Error("Not found");
-            return res.json();
-          })
-          .then((data) => setState(data))
-          .catch((e) => {
-            console.warn("Could not load from bytebin, loading vintage demo:", e);
-            setState(DEFAULT_DEMO);
-          });
-      } else {
-        setState(DEFAULT_DEMO);
-      }
-    }
-  }, [id]);
-
-function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?: string) {
+function getThemeMeta(envelopeStyle?: string, letterStyleId?: string) {
   const isVictorian = envelopeStyle === "victorian-gilded" || letterStyleId === "royal-decree";
   const isCelestial = envelopeStyle === "celestial-noir" || letterStyleId === "celestial-parchment";
   const isBotanical = envelopeStyle === "botanical-herbarium" || letterStyleId === "love-poem-folio";
@@ -120,7 +63,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "1925 Art Deco Speakeasy • Jazz Age",
       subtitle: "A glossy obsidian envelope with 24K gold foil chevrons carrying a speakeasy wireless letter.",
       footer: "KEEPSAKE • THE GATSBY SALON & NEW YORK JAZZ 1925",
-      loading: "Unsealing 1925 Art Deco Speakeasy Folio...",
     };
   }
   if (isVinyl) {
@@ -129,7 +71,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "1974 Golden Vinyl Hi-Fi • Analog Studio",
       subtitle: "A warm vinyl record album sleeve carrying a solid-state walnut hi-fi receiver and liner note.",
       footer: "KEEPSAKE • SOLID-STATE STEREO & ANALOG MASTER 1974",
-      loading: "Sliding Vinyl Record from Album Sleeve...",
     };
   }
   if (isCyber) {
@@ -138,7 +79,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "Neo-Tokyo 2084 Quantum Folio • Cyberwave",
       subtitle: "An iridescent prism foil envelope carrying an orbital quantum transceiver and holographic note.",
       footer: "KEEPSAKE • ORBITAL RELAY & NEURAL ARCHIVE 2084",
-      loading: "Decrypting Quantum Hologram Transmission...",
     };
   }
   if (isVictorian) {
@@ -147,7 +87,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "Royal Victorian Dispatch • 1890",
       subtitle: "A sealed gilded vellum envelope bearing an imperial royal receiver and handwritten letter.",
       footer: "KEEPSAKE • ROYAL CHANCELLERY & CORRESPONDENCE 1890",
-      loading: "Unsealing Royal Victorian Folio...",
     };
   }
   if (isCelestial) {
@@ -156,7 +95,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "Midnight Constellation Folio • Astronomical",
       subtitle: "A midnight starlight envelope carrying a celestial receiver and stardust note.",
       footer: "KEEPSAKE • ROYAL OBSERVATORY & CELESTIAL DISPATCH",
-      loading: "Aligning Celestial Constellations...",
     };
   }
   if (isBotanical) {
@@ -165,7 +103,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "Botanical Conservatory Keepsake • 1912",
       subtitle: "A sealed botanical envelope with pressed wild rose and conservatory wireless note.",
       footer: "KEEPSAKE • ROYAL BOTANIC GARDENS KEW • HERBARIUM 1912",
-      loading: "Gathering Pressed Botanical Folio...",
     };
   }
   if (isTwine) {
@@ -174,7 +111,6 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       defaultOccasion: "Rustic Archival Keepsake • 1884",
       subtitle: "A twine-bound parchment envelope carrying an archival telegraph receiver and penned letter.",
       footer: "KEEPSAKE • OVERLAND PIONEER DISPATCH 1884",
-      loading: "Untying Courier Twine & Parchment...",
     };
   }
   return {
@@ -182,25 +118,88 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
     defaultOccasion: "Transatlantic Airmail Dispatch • 1924",
     subtitle: "A sealed airmail envelope carrying a transatlantic wireless receiver and handwritten note.",
     footer: "KEEPSAKE • TRANSATLANTIC AIRMAIL & CORRESPONDENCE 1924",
-    loading: "Unsealing Transatlantic Airmail Dispatch...",
   };
 }
+
+export default function ViewPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
+  const id = resolvedParams?.id;
+
+  const [state, setState] = useState<LetterState | null>(null);
+  const [scene, setScene] = useState<"intro" | "envelope" | "puzzle" | "reveal">("intro");
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  const [gamePopped, setGamePopped] = useState(false);
+  const [popcornParticles, setPopcornParticles] = useState<
+    { id: number; x: number; y: number; scale: number; rot: number; symbol: string; color: string }[]
+  >([]);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const [emberSparks, setEmberSparks] = useState<{ id: number; x: number; y: number; dx: number }[]>([]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let cancelled = false;
+    const loadLetter = async () => {
+      if (window.location.hash.startsWith("#data=")) {
+        try {
+          const raw = window.location.hash.replace("#data=", "");
+          const decoded = JSON.parse(decodeURIComponent(atob(raw)));
+          if (!cancelled) setState(decoded);
+          return;
+        } catch (e) {
+          console.error("Failed to parse hash state", e);
+        }
+      }
+
+      if (id === "preview") {
+        const stored = localStorage.getItem("little_gift_preview");
+        if (stored) {
+          try {
+            const parsed = JSON.parse(stored);
+            if (!cancelled) setState(parsed);
+            return;
+          } catch {}
+        }
+      }
+
+      if (id && id !== "demo") {
+        try {
+          const res = await fetch(`https://bytebin.lucko.me/${id}`);
+          if (!res.ok) throw new Error("Not found");
+          const data = await res.json();
+          if (!cancelled) setState(data);
+        } catch (e) {
+          console.warn("Could not load from bytebin, loading vintage demo:", e);
+          if (!cancelled) setState(DEFAULT_DEMO);
+        }
+      } else {
+        if (!cancelled) setState(DEFAULT_DEMO);
+      }
+    };
+
+    void loadLetter();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const currentTheme = themes.find((t) => t.id === state?.theme) || themes[0];
   const currentLetterStyle =
     letterStyles.find((ls) => ls.id === state?.letterStyle) || letterStyles[0];
-  const themeMeta = getThemeMeta(state?.envelopeStyle, state?.letterStyle, state?.occasion);
+  const themeMeta = getThemeMeta(state?.envelopeStyle, state?.letterStyle);
 
   const handleEnvelopeOpen = () => {
     if (envelopeOpen) return;
     setEnvelopeOpen(true);
 
-    // Flap unfolds open (~0.8s). At 400ms, the game POPS OUT like popcorn from inside the envelope!
     setTimeout(() => {
       sounds.playPopcornPop();
       setGamePopped(true);
 
-      // Multi-particle golden popcorn kernel sparks bursting upwards
       const particles = Array.from({ length: 22 }).map((_, i) => {
         const angle = (Math.PI / 20) * (i + 1) + (Math.random() * 0.12 - 0.06);
         const distance = 90 + Math.random() * 150;
@@ -236,6 +235,7 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
       id: Date.now() + i,
       x: 35 + Math.random() * 30,
       y: 65 + Math.random() * 10,
+      dx: Math.random() * 8 - 4,
     }));
     setEmberSparks((prev) => [...prev, ...sparks]);
     setTimeout(() => {
@@ -245,8 +245,8 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
 
   if (!state) {
     return (
-      <div className="min-h-screen dark-parchment-desk flex flex-col items-center justify-center p-4">
-        <p className="font-vintage-calligraphy text-amber-200/70 text-2xl tracking-wider">
+      <div className="min-h-screen atelier-studio-bg flex flex-col items-center justify-center p-4">
+        <p className="font-vintage-calligraphy text-[#e8d5b0] text-3xl tracking-wider animate-pulse">
           Unsealing archival keepsake letter...
         </p>
       </div>
@@ -254,16 +254,26 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
   }
 
   return (
-    <div className="min-h-screen w-full relative overflow-x-hidden flex flex-col items-center justify-center p-4 selection:bg-amber-800/40 selection:text-amber-100 transition-colors duration-700 dark-parchment-desk">
-      {/* Subtle ambient desk grain */}
+    <div className="min-h-screen w-full relative overflow-x-hidden flex flex-col items-center justify-center p-4 sm:p-6 atelier-studio-bg">
       <div className="fixed inset-0 paper-texture pointer-events-none z-0 opacity-25" />
 
-      {/* Floating Audio Toggle in corner */}
+      {/* Top Left Brand Pill */}
+      <div className="fixed top-5 left-5 z-50">
+        <Link
+          href="/create"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-[#1b1815]/85 text-[#e6dccb] border border-white/15 hover:border-[#c8a253]/50 hover:text-white transition-all backdrop-blur-md shadow-lg"
+        >
+          <span>📻</span>
+          <span className="font-vintage-serif tracking-widest text-[11px] font-bold">KEEPSAKE</span>
+        </Link>
+      </div>
+
+      {/* Floating Audio Toggle */}
       <AudioToggle />
 
       {/* Ambient floating golden dust sparks */}
       {mounted && (
-        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-35">
           {Array.from({ length: 12 }).map((_, i) => (
             <motion.div
               key={i}
@@ -282,7 +292,7 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
                 ease: "linear",
                 delay: i * 1.2,
               }}
-              className="absolute text-amber-400/80 select-none text-xs"
+              className="absolute text-[#c8a253] select-none text-xs"
             >
               ✦
             </motion.div>
@@ -295,58 +305,65 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
         <motion.div
           key={s.id}
           initial={{ opacity: 1, scale: 0.9, x: `${s.x}vw`, y: `${s.y}vh` }}
-          animate={{ opacity: 0, scale: 1.6, y: `${s.y - 35}vh`, x: `${s.x + (Math.random() * 8 - 4)}vw` }}
+          animate={{
+            opacity: 0,
+            scale: 1.6,
+            y: `${s.y - 35}vh`,
+            x: `${s.x + s.dx}vw`,
+          }}
           transition={{ duration: 2, ease: "easeOut" }}
-          className="fixed z-50 text-2xl pointer-events-none text-amber-300 font-vintage-heading"
+          className="fixed z-50 text-2xl pointer-events-none text-[#e6c982] font-vintage-heading"
         >
           ⚜
         </motion.div>
       ))}
 
-      {/* Main Container - Wide Landscape */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center my-auto py-6">
+      {/* Main Stage */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center justify-center my-auto py-12">
         <AnimatePresence mode="wait">
           {/* SCENE 1: INTRO */}
           {scene === "intro" && (
             <motion.div
               key="intro"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
+              exit={{ opacity: 0, y: -18 }}
               transition={{ duration: 0.5 }}
-              className="text-center space-y-6 max-w-md mx-auto p-6"
+              className="w-full max-w-lg mx-auto"
             >
-              <div className="inline-block p-3.5 rounded-none border border-amber-500/40 bg-amber-950/50 text-amber-300 shadow-2xl">
-                <span className="text-3xl">{themeMeta.icon}</span>
-              </div>
+              <div className="relative p-8 sm:p-12 rounded-3xl bg-[#191613]/90 border border-[#c8a253]/30 shadow-[0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-md text-center space-y-6">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-[#c8a253]/25 to-[#8e3b2e]/20 border border-[#c8a253]/40 flex items-center justify-center text-3xl shadow-inner">
+                  {themeMeta.icon}
+                </div>
 
-              <div className="space-y-2">
-                <span className="text-[10px] tracking-[0.35em] uppercase font-bold text-amber-400/80 font-vintage-serif">
-                  {state.occasion && state.occasion !== "1990s Mixtape Letter"
-                    ? state.occasion
-                    : themeMeta.defaultOccasion}
-                </span>
-                <h1 className="text-4xl sm:text-5xl font-vintage-calligraphy text-amber-100 tracking-wide">
-                  A Letter for {state.name}
-                </h1>
-                <p className="text-sm text-amber-200/70 font-vintage-body italic leading-relaxed pt-1">
-                  {themeMeta.subtitle}
-                </p>
-              </div>
+                <div className="space-y-2.5">
+                  <span className="inline-block text-[11px] tracking-[0.25em] uppercase font-semibold text-[#c8a253]">
+                    {state.occasion && state.occasion !== "1990s Mixtape Letter"
+                      ? state.occasion
+                      : themeMeta.defaultOccasion}
+                  </span>
+                  <h1 className="text-4xl sm:text-5xl font-vintage-calligraphy text-[#faf6ee] tracking-wide">
+                    A Letter for {state.name}
+                  </h1>
+                  <p className="text-sm text-[#bfb3a2] font-vintage-body italic leading-relaxed max-w-sm mx-auto">
+                    {themeMeta.subtitle}
+                  </p>
+                </div>
 
-              <div>
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => {
-                    sounds.playPop();
-                    setScene("envelope");
-                  }}
-                  className="inline-flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 text-amber-50 rounded-none font-vintage-serif text-xs tracking-[0.25em] uppercase font-bold shadow-2xl border border-amber-400/40 hover:from-amber-600 hover:to-amber-800 transition-all cursor-pointer"
-                >
-                  <span>Receive Envelope</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </motion.button>
+                <div className="pt-2">
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => {
+                      sounds.playPop();
+                      setScene("envelope");
+                    }}
+                    className="inline-flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-[#c8a253] to-[#b08738] text-[#16120d] rounded-full text-xs tracking-[0.2em] uppercase font-bold shadow-[0_12px_30px_rgba(200,162,83,0.28)] hover:brightness-110 transition-all cursor-pointer"
+                  >
+                    <span>Receive Envelope</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           )}
@@ -361,7 +378,7 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
               transition={{ duration: 0.55 }}
               className="relative flex flex-col items-center justify-center w-full min-h-[480px] py-4"
             >
-              {/* Popcorn Burst Sparks / Confetti Particles */}
+              {/* Popcorn Burst Sparks */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50">
                 {popcornParticles.map((p) => (
                   <motion.div
@@ -389,7 +406,7 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
                 ))}
               </div>
 
-              {/* The Envelope: Starts centered, smoothly settles downward as game launches out */}
+              {/* Envelope */}
               <motion.div
                 animate={
                   gamePopped
@@ -411,15 +428,15 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
                 />
 
                 {!envelopeOpen && (
-                  <div className="text-center mt-4 space-y-1">
-                    <p className="text-xs font-vintage-serif tracking-widest uppercase text-amber-200/60">
-                      Break the wax seal to inspect the radio letter
-                    </p>
+                  <div className="text-center mt-5">
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium tracking-wide text-[#e2d6c3]">
+                      Tap the wax seal to unseal &amp; reveal the challenge
+                    </span>
                   </div>
                 )}
               </motion.div>
 
-              {/* THE GAME THAT POPS OUT FROM INSIDE THE ENVELOPE LIKE POPCORN */}
+              {/* Pop-out Puzzle */}
               {gamePopped && (
                 <motion.div
                   initial={{
@@ -441,20 +458,18 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
                   }}
                   className="absolute top-0 z-40 w-full max-w-xl mx-auto flex flex-col items-center"
                 >
-                  {/* Vintage Dispatch Banner Header */}
                   <motion.div
                     initial={{ opacity: 0, scale: 0.85, y: -10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ delay: 0.45, duration: 0.4 }}
-                    className="mb-3 px-3.5 py-1 bg-amber-950/95 border border-amber-400/70 text-amber-200 text-[10px] font-vintage-serif uppercase tracking-[0.25em] shadow-2xl flex items-center gap-2 rounded-none"
+                    className="mb-3 px-4 py-1 bg-[#1b1815]/95 border border-[#c8a253]/60 text-[#e8d5b0] text-[10px] uppercase tracking-[0.22em] font-semibold shadow-2xl flex items-center gap-2 rounded-full"
                   >
-                    <span className="text-amber-400 animate-pulse">✦</span>
-                    <span>POPPED FROM ENVELOPE • SOLVE CHALLENGE</span>
-                    <span className="text-amber-400 animate-pulse">✦</span>
+                    <span className="text-[#c8a253] animate-pulse">✦</span>
+                    <span>Solve Challenge to Unfold Letter</span>
+                    <span className="text-[#c8a253] animate-pulse">✦</span>
                   </motion.div>
 
-                  {/* Puzzle Game Frame */}
-                  <div className="w-full shadow-2xl">
+                  <div className="w-full">
                     {state.puzzle === "unscramble" ? (
                       <UnscramblePuzzle
                         onComplete={handlePuzzleComplete}
@@ -496,7 +511,7 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
             </motion.div>
           )}
 
-          {/* SCENE 4: THE REVEAL - HORIZONTALLY LONG RADIO BAR ON TOP + ATTACHED WIDE LETTER */}
+          {/* SCENE 4: THE REVEAL */}
           {scene === "reveal" && (
             <motion.div
               key="reveal"
@@ -505,11 +520,10 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
               transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
               className="w-full max-w-4xl mx-auto flex flex-col items-center space-y-6 py-4"
             >
-              {/* THE HORIZONTALLY LONG RETRO RADIO BAR + ATTACHED WIDE LETTER */}
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.8 }}
+                initial={{ opacity: 0, y: 30, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.8, ease: [0.25,1,0.5,1] }}
+                transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
                 className="w-full flex justify-center"
               >
                 <RetroRadioLetter
@@ -524,13 +538,32 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string, occasion?:
                   interactive={true}
                 />
               </motion.div>
+
+              {/* Post-Reveal Actions */}
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={handleSendWarmth}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#c8a253]/35 text-xs font-medium text-[#f3dfb0] transition-all cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#c8a253]" />
+                  <span>Send Warmth</span>
+                </button>
+                <Link
+                  href="/create"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#c8a253] hover:brightness-110 text-[#16120d] text-xs font-semibold transition-all shadow-md"
+                >
+                  <PenLine className="w-3.5 h-3.5" />
+                  <span>Write a Reply Letter</span>
+                </Link>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Dynamic Theme Footer */}
-      <footer className="mt-auto py-5 relative z-10 text-center text-[9px] tracking-[0.3em] uppercase font-vintage-serif text-amber-400/50">
+      {/* Footer */}
+      <footer className="mt-auto py-5 relative z-10 text-center text-[10px] tracking-[0.25em] uppercase font-vintage-serif text-[#c8a253]/50">
         {themeMeta.footer}
       </footer>
     </div>

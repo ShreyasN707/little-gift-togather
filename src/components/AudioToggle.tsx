@@ -19,23 +19,23 @@ export function AudioToggle() {
     <div className="fixed top-5 right-5 z-50">
       <button
         onClick={toggle}
-        className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide border transition-all duration-200 shadow-editorial-sm backdrop-blur-md ${
+        className={`flex items-center gap-2.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide border transition-all duration-200 backdrop-blur-md cursor-pointer shadow-lg ${
           isPlaying
-            ? "bg-stone-900 text-stone-100 border-stone-900"
-            : "bg-white/90 text-stone-700 border-stone-200/90 hover:border-stone-300 hover:text-stone-900"
+            ? "bg-[#c8a253] text-[#1a140d] border-[#e2c37a] shadow-[0_8px_24px_rgba(200,162,83,0.3)]"
+            : "bg-[#1b1815]/85 text-[#e6dccb] border-white/15 hover:border-[#c8a253]/50 hover:text-white"
         }`}
         title="Toggle subtle acoustic ambient audio"
       >
         {isPlaying ? (
           <>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Audio On</span>
+            <span className="w-2 h-2 rounded-full bg-[#1a140d] animate-pulse" />
+            <span className="font-semibold">Sound On</span>
             <Volume2 className="w-3.5 h-3.5" />
           </>
         ) : (
           <>
-            <span>Sound</span>
-            <VolumeX className="w-3.5 h-3.5 opacity-60" />
+            <span>Ambient Sound</span>
+            <VolumeX className="w-3.5 h-3.5 opacity-65" />
           </>
         )}
       </button>

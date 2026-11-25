@@ -71,15 +71,15 @@ export function UnscramblePuzzle({
   };
 
   return (
-    <div className="p-7 sm:p-9 bg-white rounded-none border border-stone-200/90 shadow-editorial-lg flex flex-col items-center max-w-sm sm:max-w-md w-full mx-4 relative z-10">
-      <div className="text-center space-y-1 mb-6">
-        <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-stone-400 font-sans-clean">
+    <div className="p-6 sm:p-8 atelier-vellum rounded-2xl border border-[#c8a253]/35 flex flex-col items-center max-w-sm sm:max-w-md w-full mx-auto relative z-10 text-[#26170e]">
+      <div className="text-center space-y-1.5 mb-6">
+        <span className="inline-block text-[10px] tracking-[0.25em] uppercase font-semibold text-[#8e3b2e] bg-[#8e3b2e]/10 px-2.5 py-0.5 rounded-full">
           Keyword Decryption
         </span>
-        <h2 className="text-xl sm:text-2xl font-serif-editorial font-medium text-stone-900">
+        <h2 className="text-2xl font-serif-editorial font-semibold text-[#1e140d]">
           {question || "Solve the Private Keyword"}
         </h2>
-        <p className="text-xs text-stone-500 font-serif-editorial italic">
+        <p className="text-xs text-[#6b5748] font-serif-editorial italic">
           Select the letterforms in their original sequence
         </p>
       </div>
@@ -88,7 +88,7 @@ export function UnscramblePuzzle({
       <motion.div
         animate={isWrong ? { x: [-8, 8, -6, 6, -3, 3, 0] } : {}}
         transition={{ duration: 0.4 }}
-        className="flex flex-wrap justify-center gap-2 mb-7 min-h-[52px]"
+        className="flex flex-wrap justify-center gap-2 mb-6 min-h-[52px]"
       >
         {Array.from({ length: targetWord.length }).map((_, i) => {
           const char = currentGuess[i];
@@ -96,10 +96,10 @@ export function UnscramblePuzzle({
             <div
               key={i}
               onClick={handleDeselectLast}
-              className={`w-10 sm:w-12 h-12 sm:h-14 rounded-none border flex items-center justify-center text-lg sm:text-xl font-medium font-serif-editorial cursor-pointer transition-all ${
+              className={`w-10 sm:w-12 h-12 sm:h-14 rounded-xl border flex items-center justify-center text-lg sm:text-xl font-semibold font-serif-editorial cursor-pointer transition-all ${
                 char
-                  ? "bg-[#F7F4EE] border-stone-800 text-stone-900 shadow-editorial-sm"
-                  : "bg-stone-50/50 border-dashed border-stone-200 text-stone-300"
+                  ? "bg-white border-[#26170e] text-[#1e140d] shadow-sm"
+                  : "bg-[#f2eadb]/60 border-dashed border-[#cbb99b] text-[#b39b7a]"
               }`}
             >
               {char || ""}
@@ -109,7 +109,7 @@ export function UnscramblePuzzle({
       </motion.div>
 
       {/* Available Letter Tiles */}
-      <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-7">
+      <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-6">
         {scrambled.map((item) => {
           const isSelected = selectedIds.includes(item.id);
           return (
@@ -119,10 +119,10 @@ export function UnscramblePuzzle({
               whileTap={!isSelected ? { scale: 0.95 } : {}}
               onClick={() => handleSelect(item)}
               disabled={isSelected}
-              className={`w-11 sm:w-12 h-11 sm:h-12 rounded-none text-base sm:text-lg font-serif-editorial font-medium transition-all duration-150 border ${
+              className={`w-11 sm:w-12 h-11 sm:h-12 rounded-xl text-base sm:text-lg font-serif-editorial font-semibold transition-all duration-150 border cursor-pointer ${
                 isSelected
-                  ? "bg-stone-50 text-stone-300 border-stone-100 cursor-not-allowed opacity-50"
-                  : "bg-white text-stone-900 hover:bg-stone-50 border-stone-300 shadow-editorial-sm"
+                  ? "bg-[#ede4d4] text-[#bcae98] border-[#dfd3be] cursor-not-allowed opacity-50"
+                  : "bg-white text-[#1e140d] hover:bg-[#fdfaf3] border-[#cbb99b] shadow-sm hover:border-[#c8a253]"
               }`}
             >
               {item.char}
@@ -136,14 +136,14 @@ export function UnscramblePuzzle({
         <button
           onClick={handleDeselectLast}
           disabled={selectedIds.length === 0}
-          className="text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-none border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 transition-colors font-sans-clean"
+          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#d6c6ac] text-[#5a4636] hover:bg-white disabled:opacity-40 transition-colors font-medium cursor-pointer"
         >
           Backspace
         </button>
         <button
           onClick={handleReset}
           disabled={selectedIds.length === 0}
-          className="text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-none border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 transition-colors font-sans-clean"
+          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#d6c6ac] text-[#5a4636] hover:bg-white disabled:opacity-40 transition-colors font-medium cursor-pointer"
         >
           Reset
         </button>
