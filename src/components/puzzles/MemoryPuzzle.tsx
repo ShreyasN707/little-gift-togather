@@ -39,7 +39,7 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
               particleCount: 50,
               spread: 70,
               origin: { y: 0.65 },
-              colors: ["#C49B45", "#9C4E3D", "#8C6824", "#3F5E46"],
+              colors: ["#E879A9", "#F5C7A9", "#C084FC", "#8B6EFF"],
             });
             setTimeout(onComplete, 1400);
           }
@@ -56,15 +56,15 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
   const totalPairs = cards.length / 2;
 
   return (
-    <div className="p-6 sm:p-8 bg-white rounded-3xl border border-[#e2ddd2] shadow-xl flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#18181b]">
+    <div className="p-6 sm:p-8 atelier-vellum rounded-3xl flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#faf8ff]">
       <div className="text-center space-y-1.5 mb-6">
-        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#1e4d4f] bg-[#1e4d4f]/10 px-3 py-1 rounded-full">
+        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#f5c7a9] bg-[#e879a9]/15 border border-[#e879a9]/30 px-3 py-1 rounded-full">
           Authentication Key
         </span>
-        <h2 className="text-2xl font-serif-editorial font-semibold text-[#18181b]">
+        <h2 className="text-2xl font-serif-editorial font-semibold text-white">
           Match the Archival Pairs
         </h2>
-        <p className="text-xs text-stone-500 font-serif-editorial italic">
+        <p className="text-xs text-[#cfc8e4] font-serif-editorial italic">
           Pair corresponding emblems to unfold the letter
         </p>
       </div>
@@ -83,18 +83,18 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
               onClick={() => handleCardClick(i)}
               className={`h-16 sm:h-20 rounded-2xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
                 isMatched
-                  ? "bg-[#e8f1f1] border-[#1e4d4f] text-[#1e4d4f] shadow-inner"
+                  ? "bg-gradient-to-br from-[#e879a9]/25 to-[#8b6eff]/25 border-[#f5c7a9]/60 text-[#f5c7a9] shadow-[0_0_16px_rgba(232,121,169,0.2)]"
                   : isFlipped
-                  ? "bg-white border-[#d95d39] text-[#d95d39] shadow-md"
-                  : "bg-[#f6f4ef] hover:bg-[#ece8df] border-[#e2ddd2] text-stone-400 shadow-xs"
-                }`}
+                  ? "bg-white/20 border-[#e879a9] text-white shadow-md"
+                  : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 text-white/45"
+              }`}
             >
               {isFlipped ? (
                 <span className="text-2xl font-serif-editorial select-none">
                   {symbol}
                 </span>
               ) : (
-                <span className="text-xs tracking-widest text-stone-400 font-serif-editorial">
+                <span className="text-xs tracking-widest text-white/40 font-serif-editorial">
                   ✦
                 </span>
               )}
@@ -104,7 +104,7 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
       </div>
 
       {/* Progress */}
-      <div className="flex justify-between items-center w-full px-1 text-[11px] tracking-wide text-stone-500 border-t border-stone-100 pt-3.5 font-medium">
+      <div className="flex justify-between items-center w-full px-1 text-[11px] tracking-wide text-[#cfc8e4] border-t border-white/10 pt-3.5 font-medium">
         <span>{pairsFound} of {totalPairs} matched</span>
         <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
       </div>

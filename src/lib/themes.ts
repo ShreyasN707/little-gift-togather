@@ -113,15 +113,6 @@ export const letterStyles: LetterStyle[] = [
     crest: "✧",
   },
   {
-    id: "antique-typewriter",
-    name: "1940s Typewriter Dispatch",
-    tagline: "Off-white typewriter bond paper with authentic ink ribbon stamp marks",
-    paperBg: "bg-[#F5F2EB]",
-    paperClass: "border-stone-400 text-stone-900",
-    textColor: "#1c1b18",
-    crest: "⌨",
-  },
-  {
     id: "art-deco-gold",
     name: "Speakeasy Velvet Vellum",
     tagline: "Crisp obsidian vellum with geometric gold fan border & jazz club watermark",

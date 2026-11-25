@@ -25,7 +25,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-full flex flex-col font-sans bg-[#f6f4ef] text-[#18181b] selection:bg-[#1e4d4f]/15 selection:text-[#1e4d4f]"
+        className="min-h-full flex flex-col font-sans bg-[#0c0a18] text-[#faf8ff] selection:bg-pink-400/25 selection:text-pink-100"
         style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" }}
       >
         {children}

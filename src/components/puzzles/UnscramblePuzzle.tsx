@@ -75,15 +75,15 @@ export function UnscramblePuzzle({
   };
 
   return (
-    <div className="p-6 sm:p-8 bg-white rounded-3xl border border-[#e2ddd2] shadow-xl flex flex-col items-center max-w-sm sm:max-w-md w-full mx-auto relative z-10 text-[#18181b]">
+    <div className="p-6 sm:p-8 atelier-vellum rounded-3xl flex flex-col items-center max-w-sm sm:max-w-md w-full mx-auto relative z-10 text-[#faf8ff]">
       <div className="text-center space-y-1.5 mb-6">
-        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#1e4d4f] bg-[#1e4d4f]/10 px-3 py-1 rounded-full">
+        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#f5c7a9] bg-[#e879a9]/15 border border-[#e879a9]/30 px-3 py-1 rounded-full">
           Keyword Decryption
         </span>
-        <h2 className="text-2xl font-serif-editorial font-semibold text-[#18181b]">
+        <h2 className="text-2xl font-serif-editorial font-semibold text-white">
           {question || "Solve the Private Keyword"}
         </h2>
-        <p className="text-xs text-stone-500 font-serif-editorial italic">
+        <p className="text-xs text-[#cfc8e4] font-serif-editorial italic">
           Select the letterforms in their original sequence
         </p>
       </div>
@@ -102,8 +102,8 @@ export function UnscramblePuzzle({
               onClick={handleDeselectLast}
               className={`w-10 sm:w-12 h-12 sm:h-14 rounded-2xl border flex items-center justify-center text-lg sm:text-xl font-semibold font-serif-editorial cursor-pointer transition-all ${
                 char
-                  ? "bg-[#e8f1f1] border-[#1e4d4f] text-[#1e4d4f] shadow-xs"
-                  : "bg-[#f6f4ef] border-dashed border-[#d6d0c4] text-stone-300"
+                  ? "bg-gradient-to-br from-[#e879a9]/25 to-[#8b6eff]/25 border-[#f5c7a9] text-white shadow-sm"
+                  : "bg-white/[0.04] border-dashed border-white/25 text-white/25"
               }`}
             >
               {char || ""}
@@ -125,8 +125,8 @@ export function UnscramblePuzzle({
               disabled={isSelected}
               className={`w-11 sm:w-12 h-11 sm:h-12 rounded-2xl text-base sm:text-lg font-serif-editorial font-semibold transition-all duration-150 border cursor-pointer ${
                 isSelected
-                  ? "bg-stone-100 text-stone-300 border-stone-200 cursor-not-allowed opacity-50"
-                  : "bg-white text-[#18181b] hover:bg-[#f6f4ef] border-[#d6d0c4] shadow-xs hover:border-[#1e4d4f]"
+                  ? "bg-white/[0.03] text-white/20 border-white/10 cursor-not-allowed opacity-40"
+                  : "bg-white/10 text-white hover:bg-white/20 border-white/20 hover:border-[#f5c7a9]"
               }`}
             >
               {item.char}
@@ -140,14 +140,14 @@ export function UnscramblePuzzle({
         <button
           onClick={handleDeselectLast}
           disabled={selectedIds.length === 0}
-          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 transition-colors font-medium cursor-pointer"
+          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-white/15 text-[#d8d2e8] hover:bg-white/10 disabled:opacity-35 transition-colors font-medium cursor-pointer"
         >
           Backspace
         </button>
         <button
           onClick={handleReset}
           disabled={selectedIds.length === 0}
-          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 transition-colors font-medium cursor-pointer"
+          className="text-xs uppercase tracking-wider px-4 py-1.5 rounded-full border border-white/15 text-[#d8d2e8] hover:bg-white/10 disabled:opacity-35 transition-colors font-medium cursor-pointer"
         >
           Reset
         </button>

@@ -133,7 +133,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
     { id: number; x: number; y: number; scale: number; rot: number; symbol: string; color: string }[]
   >([]);
   const mounted = useSyncExternalStore(
-    () => () => { },
+    () => () => {},
     () => true,
     () => false
   );
@@ -162,7 +162,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
             const parsed = JSON.parse(stored);
             if (!cancelled) setState(parsed);
             return;
-          } catch { }
+          } catch {}
         }
       }
 
@@ -206,7 +206,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
         const x = Math.cos(angle) * (i % 2 === 0 ? distance : -distance) * 1.35;
         const y = -Math.sin(angle) * distance - 80;
         const symbols = ["✦", "✧", "⋆", "•", "⚜", "✦", "🍿"];
-        const colors = ["#d95d39", "#1e4d4f", "#f59e0b", "#c8a253", "#18181b"];
+        const colors = ["#e879a9", "#f5c7a9", "#c084fc", "#ffffff", "#8b6eff"];
         return {
           id: Date.now() + i,
           x,
@@ -246,7 +246,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
   if (!state) {
     return (
       <div className="min-h-screen atelier-studio-bg flex flex-col items-center justify-center p-4">
-        <p className="font-vintage-calligraphy text-[#1e4d4f] text-3xl tracking-wider animate-pulse">
+        <p className="font-vintage-calligraphy text-[#f5c7a9] text-3xl tracking-wider animate-pulse">
           Unsealing archival keepsake letter...
         </p>
       </div>
@@ -255,15 +255,15 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
 
   return (
     <div className="min-h-screen w-full relative overflow-x-hidden flex flex-col items-center justify-center p-4 sm:p-6 atelier-studio-bg">
-      <div className="fixed inset-0 paper-texture pointer-events-none z-0 opacity-35" />
+      <div className="fixed inset-0 paper-texture pointer-events-none z-0 opacity-25" />
 
       {/* Top Left Brand Pill */}
       <div className="fixed top-4 left-4 z-50">
         <Link
           href="/create"
-          className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white/95 text-[#18181b] border border-[#e2ddd2] hover:border-[#1e4d4f] transition-all backdrop-blur-md shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20 hover:bg-white/15 hover:border-[#e879a9]/50 transition-all backdrop-blur-xl shadow-lg"
         >
-          <span>📻</span>
+          <span className="text-[#f5c7a9]">✦</span>
           <span className="font-vintage-serif tracking-widest text-[11px] font-bold">KEEPSAKE</span>
         </Link>
       </div>
@@ -271,20 +271,20 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
       {/* Floating Audio Toggle */}
       <AudioToggle />
 
-      {/* Ambient floating sparks */}
+      {/* Ambient floating aurora sparks */}
       {mounted && (
-        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-30">
-          {Array.from({ length: 10 }).map((_, i) => (
+        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+          {Array.from({ length: 12 }).map((_, i) => (
             <motion.div
               key={i}
               initial={{
                 y: "105vh",
-                x: `${9 * i + 5}vw`,
+                x: `${8 * i + 4}vw`,
                 opacity: 0,
               }}
               animate={{
                 y: "-10vh",
-                opacity: [0, 0.7, 0.7, 0],
+                opacity: [0, 0.8, 0.8, 0],
               }}
               transition={{
                 duration: 12 + (i % 5) * 3,
@@ -292,7 +292,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                 ease: "linear",
                 delay: i * 1.2,
               }}
-              className="absolute text-[#d95d39] select-none text-xs"
+              className="absolute text-[#f5c7a9] select-none text-xs"
             >
               ✦
             </motion.div>
@@ -312,9 +312,9 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
             x: `${s.x + s.dx}vw`,
           }}
           transition={{ duration: 2, ease: "easeOut" }}
-          className="fixed z-50 text-2xl pointer-events-none text-[#d95d39] font-vintage-heading"
+          className="fixed z-50 text-2xl pointer-events-none text-[#e879a9] font-vintage-heading"
         >
-          ⚜
+          ✦
         </motion.div>
       ))}
 
@@ -331,21 +331,21 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
               transition={{ duration: 0.5 }}
               className="w-full max-w-lg mx-auto"
             >
-              <div className="relative p-8 sm:p-12 rounded-3xl bg-white border border-[#e2ddd2] shadow-xl text-center space-y-6">
-                <div className="mx-auto w-14 h-14 rounded-2xl bg-[#e8f1f1] border border-[#1e4d4f]/20 flex items-center justify-center text-3xl">
+              <div className="relative p-8 sm:p-12 rounded-3xl atelier-vellum text-center space-y-6">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-[#e879a9]/25 to-[#8b6eff]/25 border border-white/20 flex items-center justify-center text-3xl shadow-inner">
                   {themeMeta.icon}
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold text-[#d95d39] bg-[#d95d39]/10 px-3 py-1 rounded-full">
+                  <span className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold text-[#f5c7a9] bg-[#e879a9]/15 border border-[#e879a9]/30 px-3 py-1 rounded-full">
                     {state.occasion && state.occasion !== "1990s Mixtape Letter"
                       ? state.occasion
                       : themeMeta.defaultOccasion}
                   </span>
-                  <h1 className="text-4xl sm:text-5xl font-vintage-calligraphy text-[#18181b] tracking-wide pt-1">
+                  <h1 className="text-4xl sm:text-5xl font-vintage-calligraphy text-white tracking-wide pt-1">
                     A Letter for {state.name}
                   </h1>
-                  <p className="text-sm text-stone-600 font-vintage-body italic leading-relaxed max-w-sm mx-auto">
+                  <p className="text-sm text-[#cfc8e4] font-vintage-body italic leading-relaxed max-w-sm mx-auto">
                     {themeMeta.subtitle}
                   </p>
                 </div>
@@ -358,7 +358,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                       sounds.playPop();
                       setScene("envelope");
                     }}
-                    className="inline-flex items-center gap-3 px-8 py-3.5 bg-[#1e4d4f] hover:bg-[#163b3d] text-white rounded-full text-xs tracking-[0.18em] uppercase font-bold shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] rounded-full text-xs tracking-[0.18em] uppercase font-bold shadow-[0_12px_35px_rgba(232,121,169,0.35)] hover:brightness-110 transition-all cursor-pointer"
                   >
                     <span>Receive Envelope</span>
                     <ArrowRight className="w-4 h-4" />
@@ -396,7 +396,10 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className="absolute font-bold text-sm select-none"
-                    style={{ color: p.color }}
+                    style={{
+                      color: p.color,
+                      textShadow: "0 0 12px rgba(232,121,169,0.8)",
+                    }}
                   >
                     {p.symbol}
                   </motion.div>
@@ -426,7 +429,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
 
                 {!envelopeOpen && (
                   <div className="text-center mt-5">
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#e2ddd2] text-xs font-semibold tracking-wide text-stone-700 shadow-xs">
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide text-[#ebe6f7] backdrop-blur-md">
                       Tap the wax seal to unseal &amp; reveal the challenge
                     </span>
                   </div>
@@ -459,11 +462,11 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                     initial={{ opacity: 0, scale: 0.85, y: -10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ delay: 0.45, duration: 0.4 }}
-                    className="mb-3 px-4 py-1.5 bg-[#1e4d4f] text-white text-[10px] uppercase tracking-[0.2em] font-bold shadow-md flex items-center gap-2 rounded-full"
+                    className="mb-3 px-4 py-1.5 bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] text-[10px] uppercase tracking-[0.2em] font-bold shadow-lg flex items-center gap-2 rounded-full"
                   >
-                    <span className="text-amber-300 animate-pulse">✦</span>
+                    <span className="animate-pulse">✦</span>
                     <span>Solve Challenge to Unfold Letter</span>
-                    <span className="text-amber-300 animate-pulse">✦</span>
+                    <span className="animate-pulse">✦</span>
                   </motion.div>
 
                   <div className="w-full">
@@ -541,14 +544,14 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                 <button
                   type="button"
                   onClick={handleSendWarmth}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 border border-[#e2ddd2] text-xs font-semibold text-[#18181b] shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-semibold text-[#f5c7a9] shadow-sm transition-all cursor-pointer backdrop-blur-md"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#d95d39]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#e879a9]" />
                   <span>Send Warmth</span>
                 </button>
                 <Link
                   href="/create"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1e4d4f] hover:bg-[#163b3d] text-white text-xs font-semibold transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] hover:brightness-110 text-[#130d1e] text-xs font-bold transition-all shadow-md"
                 >
                   <PenLine className="w-3.5 h-3.5" />
                   <span>Write a Reply Letter</span>
@@ -560,7 +563,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
       </div>
 
       {/* Footer */}
-      <footer className="mt-auto py-5 relative z-10 text-center text-[10px] tracking-[0.22em] uppercase font-vintage-serif text-stone-500">
+      <footer className="mt-auto py-5 relative z-10 text-center text-[10px] tracking-[0.22em] uppercase font-vintage-serif text-[#b5add0]/60">
         {themeMeta.footer}
       </footer>
     </div>
