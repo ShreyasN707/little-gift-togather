@@ -56,15 +56,15 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
   const totalPairs = cards.length / 2;
 
   return (
-    <div className="p-6 sm:p-8 atelier-vellum rounded-2xl border border-[#c8a253]/35 flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#26170e]">
+    <div className="p-6 sm:p-8 bg-white rounded-3xl border border-[#e2ddd2] shadow-xl flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#18181b]">
       <div className="text-center space-y-1.5 mb-6">
-        <span className="inline-block text-[10px] tracking-[0.25em] uppercase font-semibold text-[#8e3b2e] bg-[#8e3b2e]/10 px-2.5 py-0.5 rounded-full">
+        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#1e4d4f] bg-[#1e4d4f]/10 px-3 py-1 rounded-full">
           Authentication Key
         </span>
-        <h2 className="text-2xl font-serif-editorial font-semibold text-[#1e140d]">
+        <h2 className="text-2xl font-serif-editorial font-semibold text-[#18181b]">
           Match the Archival Pairs
         </h2>
-        <p className="text-xs text-[#6b5748] font-serif-editorial italic">
+        <p className="text-xs text-stone-500 font-serif-editorial italic">
           Pair corresponding emblems to unfold the letter
         </p>
       </div>
@@ -81,20 +81,20 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
               whileHover={{ scale: isMatched ? 1 : 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => handleCardClick(i)}
-              className={`h-16 sm:h-20 rounded-xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
+              className={`h-16 sm:h-20 rounded-2xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
                 isMatched
-                  ? "bg-[#efe5d2] border-[#c8a253] text-[#8e3b2e] shadow-inner"
+                  ? "bg-[#e8f1f1] border-[#1e4d4f] text-[#1e4d4f] shadow-inner"
                   : isFlipped
-                  ? "bg-white border-[#26170e] text-[#1e140d] shadow-md"
-                  : "bg-[#f2eadb] hover:bg-[#eadec8] border-[#d6c6ac] text-[#a38b6d] shadow-sm"
-              }`}
+                  ? "bg-white border-[#d95d39] text-[#d95d39] shadow-md"
+                  : "bg-[#f6f4ef] hover:bg-[#ece8df] border-[#e2ddd2] text-stone-400 shadow-xs"
+                }`}
             >
               {isFlipped ? (
-                <span className="text-2xl font-serif-editorial drop-shadow-xs select-none">
+                <span className="text-2xl font-serif-editorial select-none">
                   {symbol}
                 </span>
               ) : (
-                <span className="text-xs tracking-widest text-[#b39b7a] font-serif-editorial">
+                <span className="text-xs tracking-widest text-stone-400 font-serif-editorial">
                   ✦
                 </span>
               )}
@@ -104,7 +104,7 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
       </div>
 
       {/* Progress */}
-      <div className="flex justify-between items-center w-full px-1 text-[11px] tracking-wide text-[#6b5748] border-t border-[#e2d5bf] pt-3.5 font-medium">
+      <div className="flex justify-between items-center w-full px-1 text-[11px] tracking-wide text-stone-500 border-t border-stone-100 pt-3.5 font-medium">
         <span>{pairsFound} of {totalPairs} matched</span>
         <span>{attempts} {attempts === 1 ? "attempt" : "attempts"}</span>
       </div>

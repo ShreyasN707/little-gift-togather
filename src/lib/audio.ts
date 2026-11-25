@@ -104,13 +104,15 @@ class SoundManager {
   private ctx: AudioContext | null = null;
   private bgmPlaying = false;
   private currentStationIndex = 0;
-  private bgmTimer: any = null;
+  private bgmTimer: ReturnType<typeof setTimeout> | null = null;
   private isMuted = false;
   private stationCallbacks: ((playing: boolean, station: RadioStation) => void)[] = [];
 
   private initCtx() {
     if (!this.ctx && typeof window !== "undefined") {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
       }
@@ -239,13 +241,13 @@ class SoundManager {
     this.playCassetteClunk();
     if (this.bgmPlaying) {
       this.stopBgm();
+      return false;
     } else {
+      this.isMuted = false;
       this.playTuningStatic();
-      setTimeout(() => {
-        this.startBgm();
-      }, 120);
+      this.startBgm();
+      return true;
     }
-    return this.bgmPlaying;
   }
 
   public playPop() {

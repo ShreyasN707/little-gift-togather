@@ -53,7 +53,7 @@ const VINTAGE_PRESETS = [
     waxSealId: "burgundy-monogram",
     selectedBadges: ["keeper-of-heart", "eternal-rose", "secret-keeper"],
     message:
-      "Dearest Eleanor,\n\nI compose this royal dispatch in honor of our enduring bond. In a world of fleeting moments, the dignity and warmth of your presence remains my greatest comfort.\n\nMay the waltz playing above and these handwritten words remind you of my steadfast devotion, sealed in perpetuity in the royal court of memory.",
+      "I compose this royal dispatch in honor of our enduring bond. In a world of fleeting moments, the dignity and warmth of your presence remains my greatest comfort.\n\nMay the waltz playing above and these handwritten words remind you of my steadfast devotion, sealed in perpetuity in the royal court of memory.",
     ending: "Ever with imperial respect and affection, yours faithfully.",
     puzzleAnswer: "DEVOTION",
     puzzleQuestion: "The royal promise between our hearts:",
@@ -155,7 +155,7 @@ const STEPS = [
   { id: "recipient", num: "01", label: "Recipient", icon: User },
   { id: "letter", num: "02", label: "Stationery", icon: Feather },
   { id: "envelope", num: "03", label: "Envelope", icon: Mail },
-  { id: "badges", num: "04", label: "Seals & Badges", icon: Award },
+  { id: "badges", num: "04", label: "Badges & Seal", icon: Award },
   { id: "lock", num: "05", label: "Cipher Lock", icon: Lock },
 ] as const;
 
@@ -281,13 +281,18 @@ export default function CreatePage() {
       fallbackHash = btoa(encodeURIComponent(jsonStr));
     } catch {}
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+
     try {
       const response = await fetch("https://bytebin.lucko.me/post", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(letterState),
+        signal: controller.signal,
       });
 
+      clearTimeout(timeoutId);
       if (!response.ok) throw new Error("Failed to post to bytebin");
 
       const data = await response.json();
@@ -295,7 +300,8 @@ export default function CreatePage() {
       setPublishedUrl(url);
       sounds.playVictoryFanfare();
     } catch (error) {
-      console.warn("Bytebin upload failed, using URL hash fallback:", error);
+      clearTimeout(timeoutId);
+      console.warn("Bytebin upload failed or timed out, using URL hash fallback:", error);
       const url = `${window.location.origin}/to/preview#data=${fallbackHash}`;
       setPublishedUrl(url);
       sounds.playVictoryFanfare();
@@ -304,58 +310,64 @@ export default function CreatePage() {
     }
   };
 
-  const copyToClipboard = () => {
+  const copyToClipboard = async () => {
     if (!publishedUrl) return;
     sounds.playPop();
-    navigator.clipboard.writeText(publishedUrl);
+    try {
+      await navigator.clipboard.writeText(publishedUrl);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = publishedUrl;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="min-h-screen atelier-studio-bg text-[#f5efe6] relative overflow-x-hidden">
+    <div className="min-h-screen atelier-studio-bg text-[#18181b] relative overflow-x-hidden">
       {/* Subtle Paper Grain */}
-      <div className="fixed inset-0 paper-texture pointer-events-none opacity-25 z-0" />
+      <div className="fixed inset-0 paper-texture pointer-events-none opacity-40 z-0" />
 
-      {/* Top Studio Navigation Bar */}
-      <header className="relative z-20 border-b border-white/10 bg-[#141210]/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#c8a253] to-[#8a6523] flex items-center justify-center text-[#16120d] shadow-lg border border-[#e6c982]/40 text-lg">
+      {/* Top Crisp White Header */}
+      <header className="relative z-20 border-b border-[#e2ddd2] bg-white/85 backdrop-blur-md sticky top-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#1e4d4f] text-white flex items-center justify-center shadow-sm text-base">
               📻
             </div>
             <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-lg sm:text-xl font-vintage-serif tracking-[0.22em] text-[#faf6ee] font-bold">
+              <div className="flex items-center gap-2">
+                <h1 className="text-base sm:text-lg font-vintage-serif tracking-[0.2em] text-[#18181b] font-bold">
                   KEEPSAKE
                 </h1>
-                <span className="hidden sm:inline-block text-[10px] tracking-[0.2em] uppercase text-[#c8a253] border border-[#c8a253]/35 bg-[#c8a253]/10 px-2 py-0.5 rounded-full font-medium">
-                  Atelier Studio
+                <span className="hidden sm:inline-block text-[10px] tracking-[0.14em] uppercase text-[#1e4d4f] bg-[#e8f1f1] px-2.5 py-0.5 rounded-full font-semibold">
+                  Paperie Studio
                 </span>
               </div>
-              <p className="text-[11px] text-[#a89b8c] hidden sm:block">
-                Bespoke Radio Letters • Pinned Medallions • Wax-Sealed Envelopes
-              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#cfc4b4]">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f6f4ef] border border-[#e2ddd2] text-xs text-stone-600 font-medium">
               <span
-                className="w-2 h-2 rounded-full"
+                className="w-2.5 h-2.5 rounded-full border border-black/10"
                 style={{ backgroundColor: currentEnvelope.accent }}
               />
-              <span className="truncate max-w-[160px]">{currentEnvelope.name}</span>
+              <span className="truncate max-w-[170px]">{currentEnvelope.name}</span>
             </div>
 
             <a
               href="/to/demo"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full text-xs font-medium border border-[#c8a253]/40 bg-[#c8a253]/12 text-[#f3dfb0] hover:bg-[#c8a253]/25 hover:border-[#c8a253] transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#18181b] text-white hover:bg-[#1e4d4f] transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
             >
-              <Eye className="w-3.5 h-3.5 text-[#c8a253]" />
-              <span>Sample Letter</span>
+              <Eye className="w-3.5 h-3.5" />
+              <span>View Sample</span>
             </a>
           </div>
         </div>
@@ -365,15 +377,15 @@ export default function CreatePage() {
         {/* Quick-Start Era Presets Strip */}
         <section className="space-y-2">
           <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#c8a253] font-semibold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-[11px] uppercase tracking-[0.16em] text-[#1e4d4f] font-bold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#d95d39]" />
               Quick-Start Era Themes
             </span>
-            <span className="text-[11px] text-[#8f8375] hidden sm:inline">
-              One-click presets configure paper, envelope, seal & radio station
+            <span className="text-xs text-stone-500 hidden sm:inline">
+              Instantly configures paper, envelope, wax seal &amp; radio station
             </span>
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1.5">
             {VINTAGE_PRESETS.map((preset, i) => {
               const isMatch =
                 envelopeStyle === preset.envelopeStyle && letterStyle === preset.letterStyle;
@@ -382,10 +394,10 @@ export default function CreatePage() {
                   key={i}
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
+                  className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
                     isMatch
-                      ? "bg-[#c8a253] text-[#16120d] border-[#e2c37a] font-semibold shadow-md"
-                      : "bg-white/5 text-[#d9cfc1] border-white/10 hover:bg-white/10 hover:border-white/25"
+                      ? "bg-[#1e4d4f] text-white border-[#1e4d4f] shadow-sm"
+                      : "bg-white text-stone-700 border-[#e2ddd2] hover:border-[#1e4d4f]/50 hover:text-[#18181b]"
                   }`}
                 >
                   {preset.title}
@@ -397,10 +409,10 @@ export default function CreatePage() {
 
         {/* Main 2-Column Studio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT: Composer Panel */}
-          <div className="lg:col-span-7 atelier-vellum rounded-2xl p-5 sm:p-8 text-[#26170e] space-y-7">
+          {/* LEFT: Crisp White Composer Card */}
+          <div className="lg:col-span-7 atelier-vellum rounded-3xl p-5 sm:p-8 space-y-7">
             {/* Step Progress Rail */}
-            <nav className="grid grid-cols-5 gap-1.5 p-1.5 bg-[#efe7d8] rounded-xl border border-[#dfd3be]">
+            <nav className="grid grid-cols-5 gap-1.5 p-1.5 bg-[#f6f4ef] rounded-2xl border border-[#e2ddd2]">
               {STEPS.map((step) => {
                 const Icon = step.icon;
                 const isActive = activeStep === step.id;
@@ -412,15 +424,15 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep(step.id);
                     }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? "bg-white text-[#1e140d] shadow-sm font-semibold border border-[#c8a253]/30"
-                        : "text-[#6b5748] hover:text-[#26170e] hover:bg-white/50"
+                        ? "bg-white text-[#1e4d4f] shadow-sm border border-[#e2ddd2]"
+                        : "text-stone-500 hover:text-stone-900 hover:bg-white/60"
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#8e3b2e]" : "opacity-65"}`} />
+                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#d95d39]" : "opacity-65"}`} />
                     <span className="hidden md:inline truncate">{step.label}</span>
-                    <span className="md:hidden text-[10px]">{step.num}</span>
+                    <span className="md:hidden text-[11px]">{step.num}</span>
                   </button>
                 );
               })}
@@ -435,16 +447,16 @@ export default function CreatePage() {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                    <label className="text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                       Recipient Name
                     </label>
-                    <span className="text-[11px] text-[#8c7865]">
-                      Inscribed on envelope & salutation
+                    <span className="text-xs text-stone-400">
+                      Shown on envelope &amp; salutation
                     </span>
                   </div>
                   <input
                     type="text"
-                    className="w-full px-4 py-3.5 rounded-xl border border-[#d6c6ac] focus:border-[#8e3b2e] focus:ring-2 focus:ring-[#8e3b2e]/15 bg-white text-[#1e140d] font-vintage-calligraphy text-3xl sm:text-4xl outline-none transition-all"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-[#e2ddd2] focus:border-[#1e4d4f] focus:ring-2 focus:ring-[#1e4d4f]/15 bg-[#faf9f6] text-[#18181b] font-vintage-calligraphy text-3xl sm:text-4xl outline-none transition-all"
                     placeholder="e.g. Eleanor, Julian, My Beloved"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -452,7 +464,7 @@ export default function CreatePage() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                     Classification / Occasion
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -468,8 +480,8 @@ export default function CreatePage() {
                           }}
                           className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                             selected
-                              ? "bg-[#26170e] text-[#faf6ee] border-[#26170e] shadow-sm"
-                              : "bg-white text-[#4a3728] border-[#dfd3be] hover:border-[#c8a253]"
+                              ? "bg-[#1e4d4f] text-white border-[#1e4d4f] shadow-xs"
+                              : "bg-[#faf9f6] text-stone-700 border-[#e2ddd2] hover:border-[#1e4d4f]/50"
                           }`}
                         >
                           {occ}
@@ -486,9 +498,9 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("letter");
                     }}
-                    className="w-full py-3.5 px-6 bg-[#26170e] hover:bg-[#3a2417] text-[#faf6ee] rounded-xl text-xs uppercase tracking-[0.18em] font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 bg-[#1e4d4f] hover:bg-[#163b3d] text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Continue to Stationery & Prose</span>
+                    <span>Continue to Stationery &amp; Prose</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -504,11 +516,9 @@ export default function CreatePage() {
               >
                 {/* Stationery Paper Picker */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
-                      Stationery Paper ({letterStyles.length} Styles)
-                    </label>
-                  </div>
+                  <label className="text-xs uppercase tracking-[0.14em] font-bold text-stone-700 block">
+                    Stationery Paper ({letterStyles.length} Styles)
+                  </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {letterStyles.map((style) => {
                       const isSelected = letterStyle === style.id;
@@ -524,14 +534,14 @@ export default function CreatePage() {
                             sounds.playPop();
                             setLetterStyle(style.id);
                           }}
-                          className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
+                          className={`p-3 rounded-2xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
                             isSelected
-                              ? "border-[#8e3b2e] bg-[#f8eae6]/70 ring-1 ring-[#8e3b2e]/30 shadow-sm"
-                              : "border-[#dfd3be] bg-white hover:border-[#c8a253]"
+                              ? "border-[#1e4d4f] bg-[#e8f1f1]/60 ring-1 ring-[#1e4d4f]/25 shadow-xs"
+                              : "border-[#e2ddd2] bg-[#faf9f6] hover:border-stone-400"
                           }`}
                         >
                           <div
-                            className={`w-10 h-10 rounded-lg border flex items-center justify-center text-lg shrink-0 ${
+                            className={`w-10 h-10 rounded-xl border flex items-center justify-center text-lg shrink-0 ${
                               isDarkPaper
                                 ? "bg-[#161b26] border-amber-400/40 text-amber-200"
                                 : "bg-[#f6eedb] border-[#d6c6ac] text-[#26170e]"
@@ -540,10 +550,10 @@ export default function CreatePage() {
                             {style.crest}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-semibold text-[#1e140d] truncate">
+                            <h4 className="text-xs font-bold text-[#18181b] truncate">
                               {style.name}
                             </h4>
-                            <p className="text-[11px] text-[#7a6756] line-clamp-1">
+                            <p className="text-[11px] text-stone-500 line-clamp-1">
                               {style.tagline}
                             </p>
                           </div>
@@ -554,8 +564,8 @@ export default function CreatePage() {
                 </div>
 
                 {/* Script Choice */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e5dac6]">
-                  <span className="text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
+                  <span className="text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                     Penmanship Script
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -571,10 +581,10 @@ export default function CreatePage() {
                           sounds.playPop();
                           setFontChoice(font.id as "calligraphy" | "script" | "serif");
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                           fontChoice === font.id
-                            ? "bg-[#26170e] text-[#faf6ee] border-[#26170e]"
-                            : "bg-white text-[#5a4636] border-[#dfd3be] hover:border-[#c8a253]"
+                            ? "bg-[#1e4d4f] text-white border-[#1e4d4f]"
+                            : "bg-[#faf9f6] text-stone-600 border-[#e2ddd2] hover:border-stone-400"
                         }`}
                       >
                         {font.label}
@@ -584,10 +594,10 @@ export default function CreatePage() {
                 </div>
 
                 {/* Letter Body */}
-                <div className="space-y-1.5">
+                <div>
                   <textarea
                     rows={7}
-                    className={`w-full p-5 rounded-xl border border-[#d6c6ac] focus:border-[#8e3b2e] focus:ring-2 focus:ring-[#8e3b2e]/15 bg-[#fdfbf7] text-[#26150b] outline-none transition-all leading-relaxed antique-ruled-lines ${
+                    className={`w-full p-5 rounded-2xl border border-[#e2ddd2] focus:border-[#1e4d4f] focus:ring-2 focus:ring-[#1e4d4f]/15 bg-[#faf9f6] text-[#18181b] outline-none transition-all leading-relaxed antique-ruled-lines ${
                       fontChoice === "serif"
                         ? "font-vintage-body italic text-xl"
                         : fontChoice === "script"
@@ -603,12 +613,12 @@ export default function CreatePage() {
                 {/* Photo Attachment & Valediction */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                    <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                       Polaroid Photograph
                     </label>
                     <div className="flex items-center gap-3">
-                      <label className="flex-1 cursor-pointer px-4 py-2.5 rounded-xl border border-dashed border-[#cbb99b] hover:border-[#8e3b2e] bg-white text-xs font-medium text-[#3b281a] flex items-center justify-center gap-2 transition-colors">
-                        <Upload className="w-3.5 h-3.5 text-[#8e3b2e]" />
+                      <label className="flex-1 cursor-pointer px-4 py-2.5 rounded-2xl border border-dashed border-stone-300 hover:border-[#1e4d4f] bg-[#faf9f6] text-xs font-semibold text-stone-700 flex items-center justify-center gap-2 transition-colors">
+                        <Upload className="w-3.5 h-3.5 text-[#d95d39]" />
                         <span>{image ? "Replace Photo" : "Attach Photo"}</span>
                         <input
                           type="file"
@@ -620,11 +630,11 @@ export default function CreatePage() {
 
                       {image && (
                         <div className="flex items-center gap-2">
-                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#d6c6ac] bg-white p-0.5 shadow-xs">
+                          <div className="w-10 h-10 rounded-xl overflow-hidden border border-stone-200 bg-white p-0.5 shadow-xs">
                             <img
                               src={image}
                               alt="Preview"
-                              className="w-full h-full object-cover sepia-[0.25] rounded-sm"
+                              className="w-full h-full object-cover sepia-[0.2] rounded-lg"
                             />
                           </div>
                           <button
@@ -633,7 +643,7 @@ export default function CreatePage() {
                               sounds.playPop();
                               setImage(null);
                             }}
-                            className="p-2 rounded-lg text-[#8e3b2e] hover:bg-[#8e3b2e]/10 transition-colors cursor-pointer"
+                            className="p-2 rounded-xl text-[#d95d39] hover:bg-[#d95d39]/10 transition-colors cursor-pointer"
                             title="Remove photograph"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -644,12 +654,12 @@ export default function CreatePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                    <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                       Valediction / P.S.
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#d6c6ac] focus:border-[#8e3b2e] bg-white text-[#241309] font-vintage-calligraphy text-2xl outline-none transition-all"
+                      className="w-full px-3.5 py-2 rounded-2xl border border-[#e2ddd2] focus:border-[#1e4d4f] bg-[#faf9f6] text-[#18181b] font-vintage-calligraphy text-2xl outline-none transition-all"
                       placeholder="Yours always..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -664,7 +674,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("recipient");
                     }}
-                    className="px-4 py-3.5 rounded-xl border border-[#d6c6ac] text-[#5a4636] hover:bg-white text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-2xl border border-[#e2ddd2] text-stone-600 hover:bg-stone-50 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -675,7 +685,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("envelope");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-[#26170e] hover:bg-[#3a2417] text-[#faf6ee] rounded-xl text-xs uppercase tracking-[0.18em] font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#1e4d4f] hover:bg-[#163b3d] text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Choose Envelope</span>
                     <ArrowRight className="w-4 h-4" />
@@ -692,7 +702,7 @@ export default function CreatePage() {
                 className="space-y-6"
               >
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                     Envelope Architecture ({envelopeStyles.length} Editions)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -706,10 +716,10 @@ export default function CreatePage() {
                             sounds.playPop();
                             setEnvelopeStyle(env.id);
                           }}
-                          className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 relative overflow-hidden ${
+                          className={`p-4 rounded-2xl border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 relative overflow-hidden ${
                             isSelected
-                              ? "border-[#8e3b2e] bg-[#f8eae6]/70 ring-1 ring-[#8e3b2e]/30 shadow-sm"
-                              : "border-[#dfd3be] bg-white hover:border-[#c8a253]"
+                              ? "border-[#1e4d4f] bg-[#e8f1f1]/60 ring-1 ring-[#1e4d4f]/25 shadow-xs"
+                              : "border-[#e2ddd2] bg-[#faf9f6] hover:border-stone-400"
                           }`}
                         >
                           <div
@@ -717,14 +727,14 @@ export default function CreatePage() {
                             style={{ backgroundColor: env.accent }}
                           />
                           <div className="flex items-center justify-between gap-2 pl-2">
-                            <span className="text-xs font-semibold text-[#1e140d]">
+                            <span className="text-xs font-bold text-[#18181b]">
                               {env.name}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-[#6b5748] bg-[#efe7d8] px-2 py-0.5 rounded-full shrink-0">
+                            <span className="text-[10px] uppercase tracking-wider text-stone-600 bg-white px-2 py-0.5 rounded-full border border-stone-200 shrink-0">
                               {env.era}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#7a6756] leading-snug pl-2">
+                          <p className="text-[11px] text-stone-500 leading-snug pl-2">
                             {env.tagline}
                           </p>
                         </button>
@@ -740,7 +750,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("letter");
                     }}
-                    className="px-4 py-3.5 rounded-xl border border-[#d6c6ac] text-[#5a4636] hover:bg-white text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-2xl border border-[#e2ddd2] text-stone-600 hover:bg-stone-50 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -751,9 +761,9 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("badges");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-[#26170e] hover:bg-[#3a2417] text-[#faf6ee] rounded-xl text-xs uppercase tracking-[0.18em] font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#1e4d4f] hover:bg-[#163b3d] text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Seals & Radio Badges</span>
+                    <span>Badges &amp; Wax Seal</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -767,13 +777,12 @@ export default function CreatePage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
-                {/* Badges Selector */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                    <label className="text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                       Enamel Badges (Pinned to Radio)
                     </label>
-                    <span className="text-[11px] font-medium text-[#8e3b2e]">
+                    <span className="text-xs font-semibold text-[#1e4d4f]">
                       {selectedBadges.length} selected
                     </span>
                   </div>
@@ -786,10 +795,10 @@ export default function CreatePage() {
                           key={badge.id}
                           type="button"
                           onClick={() => handleToggleBadge(badge.id)}
-                          className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
+                          className={`p-3 rounded-2xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
                             isSelected
-                              ? "border-[#8e3b2e] bg-[#f8eae6]/70 shadow-xs"
-                              : "border-[#dfd3be] bg-white opacity-70 hover:opacity-100 hover:border-[#c8a253]"
+                              ? "border-[#1e4d4f] bg-[#e8f1f1]/60 shadow-xs"
+                              : "border-[#e2ddd2] bg-[#faf9f6] opacity-75 hover:opacity-100 hover:border-stone-400"
                           }`}
                         >
                           <div
@@ -799,14 +808,14 @@ export default function CreatePage() {
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-1">
-                              <h4 className="text-xs font-semibold text-[#1e140d] truncate">
+                              <h4 className="text-xs font-bold text-[#18181b] truncate">
                                 {badge.name}
                               </h4>
                               {isSelected && (
-                                <Check className="w-3.5 h-3.5 text-[#8e3b2e] shrink-0" />
+                                <Check className="w-3.5 h-3.5 text-[#1e4d4f] shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-[#7a6756] truncate">{badge.title}</p>
+                            <p className="text-[11px] text-stone-500 truncate">{badge.title}</p>
                           </div>
                         </button>
                       );
@@ -814,9 +823,8 @@ export default function CreatePage() {
                   </div>
                 </div>
 
-                {/* Wax Seal Selector */}
-                <div className="space-y-2.5 pt-3 border-t border-[#e5dac6]">
-                  <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                <div className="space-y-2.5 pt-3 border-t border-stone-100">
+                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                     Molten Wax Signet
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -830,10 +838,10 @@ export default function CreatePage() {
                             sounds.playPop();
                             setWaxSealId(seal.id);
                           }}
-                          className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col items-center text-center gap-2 ${
+                          className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col items-center text-center gap-2 ${
                             isSelected
-                              ? "border-[#8e3b2e] bg-[#f8eae6]/70 ring-1 ring-[#8e3b2e]/30 shadow-xs"
-                              : "border-[#dfd3be] bg-white hover:border-[#c8a253]"
+                              ? "border-[#1e4d4f] bg-[#e8f1f1]/60 ring-1 ring-[#1e4d4f]/25 shadow-xs"
+                              : "border-[#e2ddd2] bg-[#faf9f6] hover:border-stone-400"
                           }`}
                         >
                           <div
@@ -841,7 +849,7 @@ export default function CreatePage() {
                           >
                             {seal.symbol}
                           </div>
-                          <span className="text-[11px] font-semibold text-[#1e140d] leading-tight">
+                          <span className="text-[11px] font-semibold text-[#18181b] leading-tight">
                             {seal.name}
                           </span>
                         </button>
@@ -857,7 +865,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("envelope");
                     }}
-                    className="px-4 py-3.5 rounded-xl border border-[#d6c6ac] text-[#5a4636] hover:bg-white text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-2xl border border-[#e2ddd2] text-stone-600 hover:bg-stone-50 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -868,7 +876,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("lock");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-[#26170e] hover:bg-[#3a2417] text-[#faf6ee] rounded-xl text-xs uppercase tracking-[0.18em] font-semibold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#1e4d4f] hover:bg-[#163b3d] text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Configure Cipher Lock</span>
                     <ArrowRight className="w-4 h-4" />
@@ -885,7 +893,7 @@ export default function CreatePage() {
                 className="space-y-6"
               >
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-[#5a4636]">
+                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-stone-700">
                     Archival Lock Mechanism
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -899,17 +907,17 @@ export default function CreatePage() {
                             sounds.playPop();
                             setPuzzle(p.id);
                           }}
-                          className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col gap-1.5 ${
+                          className={`p-4 rounded-2xl border text-left cursor-pointer transition-all flex flex-col gap-1.5 ${
                             isSelected
-                              ? "border-[#8e3b2e] bg-[#f8eae6]/70 ring-1 ring-[#8e3b2e]/30 shadow-sm"
-                              : "border-[#dfd3be] bg-white hover:border-[#c8a253]"
+                              ? "border-[#1e4d4f] bg-[#e8f1f1]/60 ring-1 ring-[#1e4d4f]/25 shadow-xs"
+                              : "border-[#e2ddd2] bg-[#faf9f6] hover:border-stone-400"
                           }`}
                         >
-                          <span className="text-[10px] tracking-wider uppercase font-semibold text-[#8e3b2e]">
+                          <span className="text-[10px] tracking-wider uppercase font-bold text-[#d95d39]">
                             {p.category}
                           </span>
-                          <h4 className="text-xs font-semibold text-[#1e140d]">{p.name}</h4>
-                          <p className="text-[11px] text-[#7a6756] leading-snug">
+                          <h4 className="text-xs font-bold text-[#18181b]">{p.name}</h4>
+                          <p className="text-[11px] text-stone-500 leading-snug">
                             {p.description}
                           </p>
                         </button>
@@ -919,27 +927,27 @@ export default function CreatePage() {
                 </div>
 
                 {puzzle === "unscramble" && (
-                  <div className="p-4 rounded-xl bg-white border border-[#dfd3be] space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#e2ddd2] space-y-3">
                     <div className="space-y-1">
-                      <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#5a4636]">
+                      <label className="block text-[11px] uppercase tracking-wider font-bold text-stone-700">
                         Inscribed Clue Prompt
                       </label>
                       <input
                         type="text"
-                        className="w-full px-3.5 py-2 rounded-lg border border-[#d6c6ac] bg-[#fdfbf7] text-xs outline-none focus:border-[#8e3b2e]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#e2ddd2] bg-white text-xs outline-none focus:border-[#1e4d4f]"
                         placeholder="e.g. The eternal promise between our hearts:"
                         value={puzzleQuestion}
                         onChange={(e) => setPuzzleQuestion(e.target.value)}
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#5a4636]">
+                      <label className="block text-[11px] uppercase tracking-wider font-bold text-stone-700">
                         Cipher Key Solution (A-Z)
                       </label>
                       <input
                         type="text"
                         maxLength={10}
-                        className="w-full px-3.5 py-2 rounded-lg border border-[#d6c6ac] bg-[#fdfbf7] text-xs font-mono tracking-widest uppercase outline-none focus:border-[#8e3b2e] font-bold"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#e2ddd2] bg-white text-xs font-mono tracking-widest uppercase outline-none focus:border-[#1e4d4f] font-bold"
                         placeholder="e.g. ALWAYS"
                         value={puzzleAnswer}
                         onChange={(e) =>
@@ -957,7 +965,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("badges");
                     }}
-                    className="px-4 py-4 rounded-xl border border-[#d6c6ac] text-[#5a4636] hover:bg-white text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-4 rounded-2xl border border-[#e2ddd2] text-stone-600 hover:bg-stone-50 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -966,7 +974,7 @@ export default function CreatePage() {
                   <button
                     disabled={publishing}
                     onClick={handlePublish}
-                    className="flex-1 py-4 px-6 rounded-xl bg-gradient-to-r from-[#8e3b2e] via-[#a34637] to-[#7a3126] hover:brightness-110 text-[#faf6ee] text-xs uppercase tracking-[0.2em] font-semibold shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-4 px-6 rounded-2xl bg-[#d95d39] hover:bg-[#c24d2b] text-white text-xs uppercase tracking-[0.18em] font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {publishing ? (
                       <>
@@ -974,7 +982,7 @@ export default function CreatePage() {
                         <span>Sealing in Molten Wax...</span>
                       </>
                     ) : (
-                      <span>Seal Letter in Molten Wax & Deliver</span>
+                      <span>Seal Letter &amp; Create Share Link</span>
                     )}
                   </button>
                 </div>
@@ -986,14 +994,12 @@ export default function CreatePage() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-5 rounded-xl bg-white border-2 border-[#c8a253] space-y-3.5 shadow-lg"
+                className="p-5 rounded-2xl bg-[#e8f1f1]/70 border-2 border-[#1e4d4f] space-y-3.5 shadow-sm"
               >
-                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#26170e]">
-                  <span className="flex items-center gap-1.5">
-                    <span className="text-[#8e3b2e]">⚜</span> Letter Sealed & Recorded
-                  </span>
-                  <span className="text-[11px] text-[#8e3b2e] bg-[#8e3b2e]/10 px-2.5 py-0.5 rounded-full font-medium">
-                    Ready for Courier
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1e4d4f]">
+                  <span>⚜ Letter Sealed &amp; Ready</span>
+                  <span className="text-[11px] bg-white px-2.5 py-0.5 rounded-full border border-[#1e4d4f]/20">
+                    Shareable Link
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1001,25 +1007,25 @@ export default function CreatePage() {
                     type="text"
                     readOnly
                     value={publishedUrl}
-                    className="flex-1 px-3.5 py-2.5 rounded-lg border border-[#dfd3be] bg-[#faf6ee] text-xs text-[#26170e] font-mono outline-none"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d6d0c4] bg-white text-xs text-stone-800 font-mono outline-none"
                   />
                   <button
                     onClick={copyToClipboard}
-                    className="px-4 py-2.5 rounded-lg bg-[#26170e] hover:bg-[#3a2417] text-[#faf6ee] text-xs tracking-wider uppercase font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#1e4d4f] hover:bg-[#163b3d] text-white text-xs tracking-wider uppercase font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-medium">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-semibold">
                   <a
                     href={publishedUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#8e3b2e] hover:underline flex items-center gap-1.5"
+                    className="text-[#1e4d4f] hover:underline flex items-center gap-1.5"
                   >
-                    <span>Inspect Recipient Desk</span>
+                    <span>Open Recipient Experience</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
@@ -1029,33 +1035,33 @@ export default function CreatePage() {
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/20 font-semibold transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition-colors"
                   >
-                    Despatch via WhatsApp 💬
+                    Share via WhatsApp 💬
                   </a>
                 </div>
               </motion.div>
             )}
           </div>
 
-          {/* RIGHT: Live Preview Stage */}
-          <div className="lg:col-span-5 lg:sticky lg:top-6 space-y-3">
+          {/* RIGHT: Sunlit Blueprint Preview Stage */}
+          <div className="lg:col-span-5 lg:sticky lg:top-22 space-y-3">
             <div className="flex items-center justify-between px-1">
-              <span className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#c8a253]">
+              <span className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#1e4d4f]">
                 Live Studio Preview
               </span>
 
-              <div className="flex items-center gap-1 p-1 bg-white/5 rounded-full border border-white/10 text-xs">
+              <div className="flex items-center gap-1 p-1 bg-white rounded-full border border-[#e2ddd2] text-xs shadow-xs">
                 <button
                   type="button"
                   onClick={() => {
                     sounds.playPop();
                     setPreviewTab("envelope");
                   }}
-                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-medium ${
+                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-semibold ${
                     previewTab === "envelope"
-                      ? "bg-[#c8a253] text-[#16120d] font-semibold shadow-xs"
-                      : "text-[#cfc4b4] hover:text-white"
+                      ? "bg-[#1e4d4f] text-white"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   Envelope
@@ -1066,21 +1072,19 @@ export default function CreatePage() {
                     sounds.playPop();
                     setPreviewTab("letter");
                   }}
-                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-medium ${
+                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-semibold ${
                     previewTab === "letter"
-                      ? "bg-[#c8a253] text-[#16120d] font-semibold shadow-xs"
-                      : "text-[#cfc4b4] hover:text-white"
+                      ? "bg-[#1e4d4f] text-white"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
-                  Radio & Letter
+                  Radio &amp; Letter
                 </button>
               </div>
             </div>
 
-            {/* Preview Display Tray */}
-            <div className="w-full rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[460px] border border-white/10 shadow-2xl relative overflow-hidden dark-parchment-desk">
-              <div className="absolute inset-0 paper-texture pointer-events-none opacity-25" />
-
+            {/* Sunlit Dot-Grid Preview Canvas */}
+            <div className="w-full rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[460px] border border-[#dad3c5] shadow-inner relative overflow-hidden dark-parchment-desk">
               {previewTab === "envelope" ? (
                 <div className="relative z-10 w-full flex flex-col items-center">
                   <EnvelopeCard
@@ -1091,11 +1095,11 @@ export default function CreatePage() {
                     interactive={false}
                     previewMode={true}
                   />
-                  <div className="mt-5 text-center space-y-1 max-w-xs">
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#c8a253] font-semibold block">
+                  <div className="mt-5 text-center space-y-1 max-w-xs bg-white/80 backdrop-blur-xs px-4 py-2.5 rounded-2xl border border-[#e2ddd2]">
+                    <span className="text-[11px] uppercase tracking-[0.15em] text-[#1e4d4f] font-bold block">
                       {currentEnvelope.name}
                     </span>
-                    <p className="text-xs text-[#b8aa98] font-vintage-body italic">
+                    <p className="text-xs text-stone-600 font-vintage-body italic">
                       {currentEnvelope.tagline}
                     </p>
                   </div>

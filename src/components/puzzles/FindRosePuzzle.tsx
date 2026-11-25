@@ -37,15 +37,15 @@ export function FindRosePuzzle({ onComplete }: { onComplete: () => void }) {
   };
 
   return (
-    <div className="p-6 sm:p-8 atelier-vellum rounded-2xl border border-[#c8a253]/35 flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#26170e]">
+    <div className="p-6 sm:p-8 bg-white rounded-3xl border border-[#e2ddd2] shadow-xl flex flex-col items-center max-w-sm w-full mx-auto relative z-10 text-[#18181b]">
       <div className="text-center space-y-1.5 mb-6">
-        <span className="inline-block text-[10px] tracking-[0.25em] uppercase font-semibold text-[#8e3b2e] bg-[#8e3b2e]/10 px-2.5 py-0.5 rounded-full">
+        <span className="inline-block text-[10px] tracking-[0.22em] uppercase font-bold text-[#d95d39] bg-[#d95d39]/10 px-3 py-1 rounded-full">
           Botanical Discovery
         </span>
-        <h2 className="text-2xl font-serif-editorial font-semibold text-[#1e140d]">
+        <h2 className="text-2xl font-serif-editorial font-semibold text-[#18181b]">
           Locate the Crimson Blossom
         </h2>
-        <p className="text-xs text-[#6b5748] font-serif-editorial italic">
+        <p className="text-xs text-stone-500 font-serif-editorial italic">
           Select the unique wild blossom hidden among the botanical grid
         </p>
       </div>
@@ -63,12 +63,12 @@ export function FindRosePuzzle({ onComplete }: { onComplete: () => void }) {
               whileTap={!isWrong && !isFound ? { scale: 0.96 } : {}}
               onClick={() => handleSelect(i, item)}
               disabled={isWrong || foundIndex !== null}
-              className={`h-16 sm:h-18 rounded-xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
+              className={`h-16 sm:h-18 rounded-2xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
                 isFound
-                  ? "bg-[#f8eae6] border-[#8e3b2e] text-[#8e3b2e] shadow-md scale-105"
+                  ? "bg-[#fdf1ed] border-[#d95d39] text-[#d95d39] shadow-md scale-105"
                   : isWrong
-                  ? "bg-[#ede4d4]/60 border-[#e2d5bf] opacity-35 text-[#b39b7a]"
-                  : "bg-white hover:bg-[#fdfaf3] border-[#d6c6ac] text-[#4a3728] shadow-sm hover:border-[#c8a253]"
+                  ? "bg-stone-100 border-stone-200 opacity-35 text-stone-400"
+                  : "bg-[#f6f4ef] hover:bg-[#ece8df] border-[#e2ddd2] text-stone-700 shadow-xs hover:border-[#1e4d4f]"
               }`}
             >
               <span className={`text-2xl font-serif-editorial select-none ${isFound ? "font-bold text-3xl" : ""}`}>
@@ -79,11 +79,11 @@ export function FindRosePuzzle({ onComplete }: { onComplete: () => void }) {
         })}
       </div>
 
-      <div className="text-[11px] text-[#6b5748] tracking-wide font-medium">
+      <div className="text-[11px] text-stone-500 tracking-wide font-medium">
         {wrongIndices.length > 0 && foundIndex === null ? (
           <span>Keep seeking the solitary crimson bloom...</span>
         ) : foundIndex !== null ? (
-          <span className="text-[#8e3b2e] font-semibold">Blossom discovered. Unfolding letter...</span>
+          <span className="text-[#d95d39] font-semibold">Blossom discovered. Unfolding letter...</span>
         ) : (
           <span>12 botanical tiles</span>
         )}
