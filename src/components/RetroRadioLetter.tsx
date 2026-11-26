@@ -45,31 +45,31 @@ export function RetroRadioLetter({
 
   const theme = isArtDeco
     ? {
-        id: "artdeco",
-        name: "1925 Roaring Twenties Speakeasy Wireless",
-        era: "New York 1925",
-        chassisBg: "bg-gradient-to-r from-[#0d0e12] via-[#1a1b24] to-[#0d0e12]",
-        chassisBorder: "border-[#e5c158]",
-        topLedgeBg: "bg-gradient-to-r from-[#171822] via-[#242636] to-[#171822]",
-        topLedgeBorder: "border-yellow-400/50",
-        dialBg: "bg-[#090a0d] border-yellow-500/60 text-[#fef08a]",
-        dialRuler: "text-yellow-400/80 font-vintage-heading tracking-[0.2em]",
-        needleColor: "#eab308",
-        screwColor: "bg-gradient-to-br from-yellow-300 to-amber-600 border-amber-950",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#854d0e] via-[#a16207] to-[#713f12] text-yellow-100 border-yellow-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]",
-        soundBtnPlayLabel: "🪶 PLAY JAZZ ♫",
-        soundBtnPauseLabel: "❚❚ PAUSE",
-        stereoLed: "bg-yellow-400 shadow-[0_0_8px_#facc15]",
-        tunerBtnBg: "bg-[#10121a] text-yellow-200 border-yellow-500/50 hover:bg-[#1f2333]",
-        clampColor: "from-yellow-300 via-amber-500 to-yellow-900 border-amber-950",
-        crest: "🪶",
-        folioHeader: "THE GATSBY CLUB • SPEAKEASY FOLIO 1925",
-        footerWatermark: "INSCRIBED IN THE ROARING TWENTIES • 🪶",
-        pennedNote: "Penned in the jazz salon for",
-      }
+      id: "artdeco",
+      name: "1925 Roaring Twenties Speakeasy Wireless",
+      era: "New York 1925",
+      chassisBg: "bg-gradient-to-r from-[#0d0e12] via-[#1a1b24] to-[#0d0e12]",
+      chassisBorder: "border-[#e5c158]",
+      topLedgeBg: "bg-gradient-to-r from-[#171822] via-[#242636] to-[#171822]",
+      topLedgeBorder: "border-yellow-400/50",
+      dialBg: "bg-[#090a0d] border-yellow-500/60 text-[#fef08a]",
+      dialRuler: "text-yellow-400/80 font-vintage-heading tracking-[0.2em]",
+      needleColor: "#eab308",
+      screwColor: "bg-gradient-to-br from-yellow-300 to-amber-600 border-amber-950",
+      soundBtnBg:
+        "bg-gradient-to-r from-[#854d0e] via-[#a16207] to-[#713f12] text-yellow-100 border-yellow-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]",
+      soundBtnPlayLabel: "🪶 PLAY JAZZ ♫",
+      soundBtnPauseLabel: "❚❚ PAUSE",
+      stereoLed: "bg-yellow-400 shadow-[0_0_8px_#facc15]",
+      tunerBtnBg: "bg-[#10121a] text-yellow-200 border-yellow-500/50 hover:bg-[#1f2333]",
+      clampColor: "from-yellow-300 via-amber-500 to-yellow-900 border-amber-950",
+      crest: "🪶",
+      folioHeader: "THE GATSBY CLUB • SPEAKEASY FOLIO 1925",
+      footerWatermark: "INSCRIBED IN THE ROARING TWENTIES • 🪶",
+      pennedNote: "Penned in the jazz salon for",
+    }
     : isVinyl
-    ? {
+      ? {
         id: "vinyl70s",
         name: "1974 Solid-State Walnut Hi-Fi",
         era: "Studio Master 1974",
@@ -93,181 +93,181 @@ export function RetroRadioLetter({
         footerWatermark: "CUT ON WARM ANALOG GROOVES • ♫",
         pennedNote: "Pressed on album liner notes for",
       }
-    : isCyber
-    ? {
-        id: "cyberpunk",
-        name: "Neo-Tokyo 2084 Quantum Transceiver",
-        era: "Orbit Relay 2084",
-        chassisBg: "bg-gradient-to-r from-[#030712] via-[#0b172a] to-[#030712]",
-        chassisBorder: "border-cyan-400",
-        topLedgeBg: "bg-gradient-to-r from-[#071328] via-[#0f284e] to-[#071328]",
-        topLedgeBorder: "border-cyan-400/60",
-        dialBg: "bg-[#020610] border-cyan-400/60 text-cyan-200",
-        dialRuler: "text-cyan-300 font-mono tracking-widest",
-        needleColor: "#06b6d4",
-        screwColor: "bg-gradient-to-br from-cyan-300 to-blue-500 border-slate-900",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#0891b2] via-[#06b6d4] to-[#0e7490] text-cyan-950 font-black border-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
-        soundBtnPlayLabel: "⏣ HOLO LINK",
-        soundBtnPauseLabel: "❚❚ UNLINK",
-        stereoLed: "bg-cyan-400 shadow-[0_0_12px_#06b6d4]",
-        tunerBtnBg: "bg-[#030c1c] text-cyan-200 border-cyan-500/60 hover:bg-[#081d3d]",
-        clampColor: "from-cyan-300 via-blue-500 to-indigo-950 border-cyan-950",
-        crest: "⏣",
-        folioHeader: "QUANTUM RELAY • NEURAL ARCHIVE 2084",
-        footerWatermark: "ENCRYPTED ON THE NEURAL HIGHWAY • ⏣",
-        pennedNote: "Transmitted across the ether for",
-      }
-    : isVictorian
-    ? {
-        id: "victorian",
-        name: "Victorian Royal Phonograph",
-        era: "Circa 1890",
-        chassisBg: "bg-gradient-to-r from-[#1c0409] via-[#330811] to-[#1c0409]",
-        chassisBorder: "border-[#d4af37]",
-        topLedgeBg: "bg-gradient-to-r from-[#2a060e] via-[#450a17] to-[#2a060e]",
-        topLedgeBorder: "border-amber-300/40",
-        dialBg: "bg-[#0f0205] border-[#d4af37]/60 text-[#fcedc7]",
-        dialRuler: "text-amber-300/70 font-vintage-heading tracking-widest",
-        needleColor: "#fbbf24",
-        screwColor: "bg-gradient-to-br from-amber-300 to-yellow-600 border-amber-900",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#8b1528] via-[#a81c34] to-[#781020] text-amber-100 border-[#f3e5ab]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
-        soundBtnPlayLabel: "♫ PLAY WALTZ",
-        soundBtnPauseLabel: "❚❚ SILENCE",
-        stereoLed: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
-        tunerBtnBg: "bg-[#180307] text-amber-200 border-amber-500/50 hover:bg-[#2b060e]",
-        clampColor: "from-amber-300 via-amber-500 to-amber-800 border-amber-950",
-        crest: "👑",
-        folioHeader: "DEI GRATIA • IMPERIAL ROYAL DISPATCH 1890",
-        footerWatermark: "ROYAL CHANCELLERY • SEALED IN PERPETUITY 👑",
-        pennedNote: "Penned in the royal court for",
-      }
-    : isCelestial
-    ? {
-        id: "celestial",
-        name: "Midnight Observatory Shortwave",
-        era: "Astronomical Starlight",
-        chassisBg: "bg-gradient-to-r from-[#050811] via-[#0c1322] to-[#050811]",
-        chassisBorder: "border-cyan-400/60",
-        topLedgeBg: "bg-gradient-to-r from-[#0a1224] via-[#121e3a] to-[#0a1224]",
-        topLedgeBorder: "border-cyan-300/40",
-        dialBg: "bg-[#02050b] border-cyan-500/50 text-cyan-200",
-        dialRuler: "text-cyan-300/70 font-mono tracking-widest",
-        needleColor: "#38bdf8",
-        screwColor: "bg-gradient-to-br from-cyan-200 to-blue-400 border-cyan-800",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#075985] text-cyan-50 border-cyan-300/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
-        soundBtnPlayLabel: "✧ STELLAR TRANSIT",
-        soundBtnPauseLabel: "❚❚ MUTED",
-        stereoLed: "bg-cyan-400 shadow-[0_0_8px_#22d3ee]",
-        tunerBtnBg: "bg-[#060c18] text-cyan-200 border-cyan-500/50 hover:bg-[#0c182f]",
-        clampColor: "from-cyan-300 via-blue-500 to-cyan-900 border-cyan-950",
-        crest: "✧",
-        folioHeader: "ASTRONOMICA • MIDNIGHT STELLAR FOLIO",
-        footerWatermark: "OBSERVED UNDER THE SAME STARS • ☽ ✦",
-        pennedNote: "Penned under astronomical starlight for",
-      }
-    : isBotanical
-    ? {
-        id: "botanical",
-        name: "Botanical Conservatory Transceiver",
-        era: "Kew Gardens 1912",
-        chassisBg: "bg-gradient-to-r from-[#0b170f] via-[#16271c] to-[#0b170f]",
-        chassisBorder: "border-[#4e825a]",
-        topLedgeBg: "bg-gradient-to-r from-[#122418] via-[#1d3826] to-[#122418]",
-        topLedgeBorder: "border-emerald-300/40",
-        dialBg: "bg-[#060e09] border-emerald-600/50 text-emerald-200",
-        dialRuler: "text-emerald-300/70 font-vintage-serif tracking-widest",
-        needleColor: "#34d399",
-        screwColor: "bg-gradient-to-br from-emerald-200 to-amber-700 border-emerald-950",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#235836] via-[#2f6f46] to-[#1c482c] text-emerald-50 border-emerald-300/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
-        soundBtnPlayLabel: "🌿 HERBARIUM FM",
-        soundBtnPauseLabel: "❚❚ PAUSE",
-        stereoLed: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
-        tunerBtnBg: "bg-[#08130d] text-emerald-200 border-emerald-500/50 hover:bg-[#122419]",
-        clampColor: "from-emerald-300 via-emerald-600 to-emerald-950 border-emerald-950",
-        crest: "⚘",
-        folioHeader: "FLORA & SILVA • BOTANICAL FOLIO 1912",
-        footerWatermark: "GATHERED IN MEMORY • WILD ROSE IMPRINT ⚘",
-        pennedNote: "Penned in the conservatory gardens for",
-      }
-    : isAurora
-    ? {
-        id: "aurora",
-        name: "Luminescent Aurora Starlight Transceiver",
-        era: "Twilight Ethereal",
-        chassisBg: "bg-gradient-to-r from-[#120c24] via-[#241744] to-[#120c24]",
-        chassisBorder: "border-[#e879a9]",
-        topLedgeBg: "bg-gradient-to-r from-[#1a1235] via-[#33205e] to-[#1a1235]",
-        topLedgeBorder: "border-pink-400/50",
-        dialBg: "bg-[#0c0818] border-pink-400/60 text-pink-200",
-        dialRuler: "text-pink-300 font-mono tracking-widest",
-        needleColor: "#e879a9",
-        screwColor: "bg-gradient-to-br from-pink-300 to-purple-500 border-purple-950",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#c026d3] via-[#e879a9] to-[#9333ea] text-white font-bold border-pink-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]",
-        soundBtnPlayLabel: "✦ AURORA CHIME",
-        soundBtnPauseLabel: "❚❚ MUTE",
-        stereoLed: "bg-pink-400 shadow-[0_0_12px_#e879a9]",
-        tunerBtnBg: "bg-[#130b26] text-pink-200 border-pink-500/50 hover:bg-[#25154a]",
-        clampColor: "from-pink-300 via-purple-400 to-indigo-950 border-purple-950",
-        crest: "✦",
-        folioHeader: "STELLA NOCTIS • TWILIGHT AURORA FOLIO",
-        footerWatermark: "INSCRIBED UNDER AURORAL SKIES • ✦",
-        pennedNote: "Penned beneath shifting starlight for",
-      }
-    : isTwine
-    ? {
-        id: "twine",
-        name: "Western Dispatch Telegraph & Radio",
-        era: "Circa 1884",
-        chassisBg: "bg-gradient-to-r from-[#201108] via-[#321a0d] to-[#201108]",
-        chassisBorder: "border-[#966336]",
-        topLedgeBg: "bg-gradient-to-r from-[#2b170c] via-[#442413] to-[#2b170c]",
-        topLedgeBorder: "border-amber-400/40",
-        dialBg: "bg-[#110803] border-amber-700/60 text-amber-100",
-        dialRuler: "text-amber-300/70 font-mono tracking-widest",
-        needleColor: "#f59e0b",
-        screwColor: "bg-gradient-to-br from-amber-300 to-yellow-700 border-amber-950",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#7c3d18] via-[#944a1e] to-[#693314] text-amber-100 border-amber-400/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
-        soundBtnPlayLabel: "⚲ SHORTWAVE ♫",
-        soundBtnPauseLabel: "❚❚ OFF",
-        stereoLed: "bg-amber-400 shadow-[0_0_8px_#f59e0b]",
-        tunerBtnBg: "bg-[#130904] text-amber-200 border-amber-700/50 hover:bg-[#201007]",
-        clampColor: "from-amber-400 via-amber-600 to-amber-950 border-amber-950",
-        crest: "⚜",
-        folioHeader: "TERRA INCOGNITA • PIONEER DISPATCH 1884",
-        footerWatermark: "DISPATCHED BY PRIVATE COURIER • ⚜",
-        pennedNote: "Inscribed on aged parchment for",
-      }
-    : {
-        // 1924 Airmail Default
-        id: "airmail",
-        name: "1924 Transatlantic Aeromaritime Tuner",
-        era: "Circa 1924",
-        chassisBg: "bg-gradient-to-r from-[#171411] via-[#261f18] to-[#171411]",
-        chassisBorder: "border-[#b8623b]",
-        topLedgeBg: "bg-gradient-to-r from-[#221c15] via-[#352c22] to-[#221c15]",
-        topLedgeBorder: "border-amber-300/40",
-        dialBg: "bg-[#0e0c09] border-amber-700/60 text-amber-100",
-        dialRuler: "text-amber-300/70 font-mono tracking-widest",
-        needleColor: "#ea580c",
-        screwColor: "bg-gradient-to-br from-amber-200 to-amber-500 border-amber-800",
-        soundBtnBg:
-          "bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#7f1d1d] text-amber-50 border-amber-400/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
-        soundBtnPlayLabel: "✈ AIRWAVE ♫",
-        soundBtnPauseLabel: "❚❚ MUTE",
-        stereoLed: "bg-amber-400 shadow-[0_0_8px_#f97316]",
-        tunerBtnBg: "bg-[#120f0b] text-amber-200 border-amber-700/50 hover:bg-[#1e1913]",
-        clampColor: "from-amber-300 via-amber-600 to-amber-950 border-amber-950",
-        crest: "✉",
-        folioHeader: "PAR AVION • TRANSATLANTIC DISPATCH 1924",
-        footerWatermark: "CARRIED BY AIRMAIL COURIER • ✉",
-        pennedNote: "Carried across continents for",
-      };
+      : isCyber
+        ? {
+          id: "cyberpunk",
+          name: "Neo-Tokyo 2084 Quantum Transceiver",
+          era: "Orbit Relay 2084",
+          chassisBg: "bg-gradient-to-r from-[#030712] via-[#0b172a] to-[#030712]",
+          chassisBorder: "border-cyan-400",
+          topLedgeBg: "bg-gradient-to-r from-[#071328] via-[#0f284e] to-[#071328]",
+          topLedgeBorder: "border-cyan-400/60",
+          dialBg: "bg-[#020610] border-cyan-400/60 text-cyan-200",
+          dialRuler: "text-cyan-300 font-mono tracking-widest",
+          needleColor: "#06b6d4",
+          screwColor: "bg-gradient-to-br from-cyan-300 to-blue-500 border-slate-900",
+          soundBtnBg:
+            "bg-gradient-to-r from-[#0891b2] via-[#06b6d4] to-[#0e7490] text-cyan-950 font-black border-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
+          soundBtnPlayLabel: "⏣ HOLO LINK",
+          soundBtnPauseLabel: "❚❚ UNLINK",
+          stereoLed: "bg-cyan-400 shadow-[0_0_12px_#06b6d4]",
+          tunerBtnBg: "bg-[#030c1c] text-cyan-200 border-cyan-500/60 hover:bg-[#081d3d]",
+          clampColor: "from-cyan-300 via-blue-500 to-indigo-950 border-cyan-950",
+          crest: "⏣",
+          folioHeader: "QUANTUM RELAY • NEURAL ARCHIVE 2084",
+          footerWatermark: "ENCRYPTED ON THE NEURAL HIGHWAY • ⏣",
+          pennedNote: "Transmitted across the ether for",
+        }
+        : isVictorian
+          ? {
+            id: "victorian",
+            name: "Victorian Royal Phonograph",
+            era: "Circa 1890",
+            chassisBg: "bg-gradient-to-r from-[#1c0409] via-[#330811] to-[#1c0409]",
+            chassisBorder: "border-[#d4af37]",
+            topLedgeBg: "bg-gradient-to-r from-[#2a060e] via-[#450a17] to-[#2a060e]",
+            topLedgeBorder: "border-amber-300/40",
+            dialBg: "bg-[#0f0205] border-[#d4af37]/60 text-[#fcedc7]",
+            dialRuler: "text-amber-300/70 font-vintage-heading tracking-widest",
+            needleColor: "#fbbf24",
+            screwColor: "bg-gradient-to-br from-amber-300 to-yellow-600 border-amber-900",
+            soundBtnBg:
+              "bg-gradient-to-r from-[#8b1528] via-[#a81c34] to-[#781020] text-amber-100 border-[#f3e5ab]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+            soundBtnPlayLabel: "♫ PLAY WALTZ",
+            soundBtnPauseLabel: "❚❚ SILENCE",
+            stereoLed: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
+            tunerBtnBg: "bg-[#180307] text-amber-200 border-amber-500/50 hover:bg-[#2b060e]",
+            clampColor: "from-amber-300 via-amber-500 to-amber-800 border-amber-950",
+            crest: "👑",
+            folioHeader: "DEI GRATIA • IMPERIAL ROYAL DISPATCH 1890",
+            footerWatermark: "ROYAL CHANCELLERY • SEALED IN PERPETUITY 👑",
+            pennedNote: "Penned in the royal court for",
+          }
+          : isCelestial
+            ? {
+              id: "celestial",
+              name: "Midnight Observatory Shortwave",
+              era: "Astronomical Starlight",
+              chassisBg: "bg-gradient-to-r from-[#050811] via-[#0c1322] to-[#050811]",
+              chassisBorder: "border-cyan-400/60",
+              topLedgeBg: "bg-gradient-to-r from-[#0a1224] via-[#121e3a] to-[#0a1224]",
+              topLedgeBorder: "border-cyan-300/40",
+              dialBg: "bg-[#02050b] border-cyan-500/50 text-cyan-200",
+              dialRuler: "text-cyan-300/70 font-mono tracking-widest",
+              needleColor: "#38bdf8",
+              screwColor: "bg-gradient-to-br from-cyan-200 to-blue-400 border-cyan-800",
+              soundBtnBg:
+                "bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#075985] text-cyan-50 border-cyan-300/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+              soundBtnPlayLabel: "✧ STELLAR TRANSIT",
+              soundBtnPauseLabel: "❚❚ MUTED",
+              stereoLed: "bg-cyan-400 shadow-[0_0_8px_#22d3ee]",
+              tunerBtnBg: "bg-[#060c18] text-cyan-200 border-cyan-500/50 hover:bg-[#0c182f]",
+              clampColor: "from-cyan-300 via-blue-500 to-cyan-900 border-cyan-950",
+              crest: "✧",
+              folioHeader: "ASTRONOMICA • MIDNIGHT STELLAR FOLIO",
+              footerWatermark: "OBSERVED UNDER THE SAME STARS • ☽ ✦",
+              pennedNote: "Penned under astronomical starlight for",
+            }
+            : isBotanical
+              ? {
+                id: "botanical",
+                name: "Botanical Conservatory Transceiver",
+                era: "Kew Gardens 1912",
+                chassisBg: "bg-gradient-to-r from-[#0b170f] via-[#16271c] to-[#0b170f]",
+                chassisBorder: "border-[#4e825a]",
+                topLedgeBg: "bg-gradient-to-r from-[#122418] via-[#1d3826] to-[#122418]",
+                topLedgeBorder: "border-emerald-300/40",
+                dialBg: "bg-[#060e09] border-emerald-600/50 text-emerald-200",
+                dialRuler: "text-emerald-300/70 font-vintage-serif tracking-widest",
+                needleColor: "#34d399",
+                screwColor: "bg-gradient-to-br from-emerald-200 to-amber-700 border-emerald-950",
+                soundBtnBg:
+                  "bg-gradient-to-r from-[#235836] via-[#2f6f46] to-[#1c482c] text-emerald-50 border-emerald-300/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+                soundBtnPlayLabel: "🌿 HERBARIUM FM",
+                soundBtnPauseLabel: "❚❚ PAUSE",
+                stereoLed: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
+                tunerBtnBg: "bg-[#08130d] text-emerald-200 border-emerald-500/50 hover:bg-[#122419]",
+                clampColor: "from-emerald-300 via-emerald-600 to-emerald-950 border-emerald-950",
+                crest: "⚘",
+                folioHeader: "FLORA & SILVA • BOTANICAL FOLIO 1912",
+                footerWatermark: "GATHERED IN MEMORY • WILD ROSE IMPRINT ⚘",
+                pennedNote: "Penned in the conservatory gardens for",
+              }
+              : isAurora
+                ? {
+                  id: "aurora",
+                  name: "Luminescent Aurora Starlight Transceiver",
+                  era: "Twilight Ethereal",
+                  chassisBg: "bg-gradient-to-r from-[#120c24] via-[#241744] to-[#120c24]",
+                  chassisBorder: "border-[#e879a9]",
+                  topLedgeBg: "bg-gradient-to-r from-[#1a1235] via-[#33205e] to-[#1a1235]",
+                  topLedgeBorder: "border-pink-400/50",
+                  dialBg: "bg-[#0c0818] border-pink-400/60 text-pink-200",
+                  dialRuler: "text-pink-300 font-mono tracking-widest",
+                  needleColor: "#e879a9",
+                  screwColor: "bg-gradient-to-br from-pink-300 to-purple-500 border-purple-950",
+                  soundBtnBg:
+                    "bg-gradient-to-r from-[#c026d3] via-[#e879a9] to-[#9333ea] text-white font-bold border-pink-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]",
+                  soundBtnPlayLabel: "✦ AURORA CHIME",
+                  soundBtnPauseLabel: "❚❚ MUTE",
+                  stereoLed: "bg-pink-400 shadow-[0_0_12px_#e879a9]",
+                  tunerBtnBg: "bg-[#130b26] text-pink-200 border-pink-500/50 hover:bg-[#25154a]",
+                  clampColor: "from-pink-300 via-purple-400 to-indigo-950 border-purple-950",
+                  crest: "✦",
+                  folioHeader: "STELLA NOCTIS • TWILIGHT AURORA FOLIO",
+                  footerWatermark: "INSCRIBED UNDER AURORAL SKIES • ✦",
+                  pennedNote: "Penned beneath shifting starlight for",
+                }
+                : isTwine
+                  ? {
+                    id: "twine",
+                    name: "Western Dispatch Telegraph & Radio",
+                    era: "Circa 1884",
+                    chassisBg: "bg-gradient-to-r from-[#201108] via-[#321a0d] to-[#201108]",
+                    chassisBorder: "border-[#966336]",
+                    topLedgeBg: "bg-gradient-to-r from-[#2b170c] via-[#442413] to-[#2b170c]",
+                    topLedgeBorder: "border-amber-400/40",
+                    dialBg: "bg-[#110803] border-amber-700/60 text-amber-100",
+                    dialRuler: "text-amber-300/70 font-mono tracking-widest",
+                    needleColor: "#f59e0b",
+                    screwColor: "bg-gradient-to-br from-amber-300 to-yellow-700 border-amber-950",
+                    soundBtnBg:
+                      "bg-gradient-to-r from-[#7c3d18] via-[#944a1e] to-[#693314] text-amber-100 border-amber-400/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+                    soundBtnPlayLabel: "⚲ SHORTWAVE ♫",
+                    soundBtnPauseLabel: "❚❚ OFF",
+                    stereoLed: "bg-amber-400 shadow-[0_0_8px_#f59e0b]",
+                    tunerBtnBg: "bg-[#130904] text-amber-200 border-amber-700/50 hover:bg-[#201007]",
+                    clampColor: "from-amber-400 via-amber-600 to-amber-950 border-amber-950",
+                    crest: "⚜",
+                    folioHeader: "TERRA INCOGNITA • PIONEER DISPATCH 1884",
+                    footerWatermark: "DISPATCHED BY PRIVATE COURIER • ⚜",
+                    pennedNote: "Inscribed on aged parchment for",
+                  }
+                  : {
+                    // 1924 Airmail Default
+                    id: "airmail",
+                    name: "1924 Transatlantic Aeromaritime Tuner",
+                    era: "Circa 1924",
+                    chassisBg: "bg-gradient-to-r from-[#171411] via-[#261f18] to-[#171411]",
+                    chassisBorder: "border-[#b8623b]",
+                    topLedgeBg: "bg-gradient-to-r from-[#221c15] via-[#352c22] to-[#221c15]",
+                    topLedgeBorder: "border-amber-300/40",
+                    dialBg: "bg-[#0e0c09] border-amber-700/60 text-amber-100",
+                    dialRuler: "text-amber-300/70 font-mono tracking-widest",
+                    needleColor: "#ea580c",
+                    screwColor: "bg-gradient-to-br from-amber-200 to-amber-500 border-amber-800",
+                    soundBtnBg:
+                      "bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#7f1d1d] text-amber-50 border-amber-400/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
+                    soundBtnPlayLabel: "✈ AIRWAVE ♫",
+                    soundBtnPauseLabel: "❚❚ MUTE",
+                    stereoLed: "bg-amber-400 shadow-[0_0_8px_#f97316]",
+                    tunerBtnBg: "bg-[#120f0b] text-amber-200 border-amber-700/50 hover:bg-[#1e1913]",
+                    clampColor: "from-amber-300 via-amber-600 to-amber-950 border-amber-950",
+                    crest: "✉",
+                    folioHeader: "PAR AVION • TRANSATLANTIC DISPATCH 1924",
+                    footerWatermark: "CARRIED BY AIRMAIL COURIER • ✉",
+                    pennedNote: "Carried across continents for",
+                  };
 
   useEffect(() => {
     // Automatically tune station to the chosen theme era
@@ -470,9 +470,8 @@ export function RetroRadioLetter({
               {/* Active Stereo Signal Status with Sharp LED */}
               <div className="flex items-center gap-1 shrink-0 text-[7.5px] font-mono z-10">
                 <span
-                  className={`w-1.5 h-1.5 rounded-none ${
-                    isPlaying ? theme.stereoLed : "bg-red-800"
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-none ${isPlaying ? theme.stereoLed : "bg-red-800"
+                    }`}
                 />
                 <span className="hidden sm:inline">{isPlaying ? "STEREO" : "OFF"}</span>
               </div>
@@ -582,11 +581,10 @@ export function RetroRadioLetter({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className={`w-[95%] sm:w-[96%] mx-auto relative z-10 pt-8 pb-10 px-6 sm:px-12 md:px-16 rounded-none shadow-2xl border-2 overflow-visible ${
-          letterStyle
-            ? `${letterStyle.paperBg} ${letterStyle.paperClass}`
-            : "aged-parchment border-amber-900/40 text-[#28160c]"
-        }`}
+        className={`w-[95%] sm:w-[96%] mx-auto relative z-10 pt-8 pb-10 px-6 sm:px-12 md:px-16 rounded-none shadow-2xl border-2 overflow-visible ${letterStyle
+          ? `${letterStyle.paperBg} ${letterStyle.paperClass}`
+          : "aged-parchment border-amber-900/40 text-[#28160c]"
+          }`}
         style={{
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 10px 20px -5px rgba(0, 0, 0, 0.35)",
         }}
@@ -649,34 +647,36 @@ export function RetroRadioLetter({
                   />
                 </div>
 
-                {/* Handwritten Photo Caption */}
-                <p className="mt-1.5 text-center font-vintage-calligraphy text-base sm:text-lg text-stone-800 leading-tight">
-                  Preserved in memory • ❦
+                {/* Photo Caption */}
+                <p className="mt-2 text-center font-editorial-modern font-medium text-xs sm:text-sm text-stone-700 tracking-wide uppercase">
+                  Captured In Memory • ✦
                 </p>
               </div>
             </div>
           )}
 
-          {/* MAIN LETTER TEXT (REFINED DECREASED TEXT SIZE) */}
+          {/* MAIN LETTER TEXT */}
           <div className="space-y-4">
-            {/* Salutation - Refined font size */}
+            {/* Salutation */}
             <div>
-              <h3 className="text-2xl sm:text-3xl font-vintage-calligraphy drop-shadow-xs">
+              <h3 className="text-xl sm:text-2xl font-display-modern font-extrabold tracking-tight drop-shadow-xs">
                 Dearest {name || "Beloved"},
               </h3>
             </div>
 
-            {/* Letter Body - Intimate handwriting on ruled lines */}
+            {/* Letter Body */}
             {letterText && (
               <div className="antique-ruled-lines">
                 <p
                   className={`whitespace-pre-wrap leading-relaxed ${
                     fontChoice === "serif"
-                      ? "font-vintage-body italic text-sm sm:text-base leading-loose"
-                      : fontChoice === "script"
-                      ? "font-vintage-script text-base sm:text-lg leading-loose"
-                      : "font-vintage-calligraphy text-lg sm:text-xl leading-loose"
-                  }`}
+                      ? "font-sculpted-serif text-sm sm:text-base leading-loose"
+                      : fontChoice === "mono"
+                      ? "font-cyber-mono text-sm sm:text-base leading-relaxed tracking-tight"
+                      : fontChoice === "clean"
+                      ? "font-sans-clean text-sm sm:text-base leading-relaxed font-normal"
+                      : "font-display-modern text-base sm:text-lg leading-relaxed font-medium"
+                    }`}
                   style={{ color: letterStyle?.textColor || "#26150b" }}
                 >
                   {letterText}
@@ -687,7 +687,7 @@ export function RetroRadioLetter({
             {/* Valediction / P.S. */}
             {message && (
               <div className="pt-3 border-t border-current/20 clear-both">
-                <p className="font-vintage-calligraphy text-xl sm:text-2xl">
+                <p className="font-display-modern font-bold text-base sm:text-lg tracking-tight">
                   {message}
                 </p>
               </div>

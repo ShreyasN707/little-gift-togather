@@ -439,19 +439,19 @@ export function EnvelopeCard({
                   : "To the Esteemed Presence of"}
               </p>
               <h3
-                className={`text-4xl sm:text-5xl font-vintage-calligraphy tracking-wide py-1 ${
+                className={`text-2xl sm:text-3xl font-display-modern font-black tracking-wider uppercase py-1 ${
                   isCelestial
-                    ? "text-cyan-100 drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+                    ? "text-cyan-200 drop-shadow-[0_2px_12px_rgba(6,182,212,0.45)]"
                     : isVictorian
-                    ? "text-amber-100 drop-shadow-[0_2px_8px_rgba(240,200,120,0.4)]"
+                    ? "text-amber-100 drop-shadow-[0_2px_10px_rgba(240,200,120,0.4)]"
                     : isBotanical
-                    ? "text-emerald-950"
+                    ? "text-emerald-950 font-bold"
                     : isTwine
-                    ? "text-amber-950"
-                    : "text-amber-950"
+                    ? "text-amber-950 font-bold"
+                    : "text-amber-950 font-bold"
                 }`}
               >
-                {name ? name : "Dearest Beloved"}
+                {name ? name : "DEAREST BELOVED"}
               </h3>
               <div className="flex items-center justify-center gap-2 opacity-50">
                 <span className="h-[1px] w-12 bg-current" />

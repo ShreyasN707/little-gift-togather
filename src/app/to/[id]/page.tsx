@@ -256,7 +256,7 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
   if (!state) {
     return (
       <div className="min-h-screen atelier-studio-bg flex flex-col items-center justify-center p-4">
-        <p className="font-vintage-calligraphy text-[#f5c7a9] text-3xl tracking-wider animate-pulse">
+        <p className="font-display-modern font-bold text-[#00f0ff] text-2xl tracking-wide animate-pulse">
           Unsealing archival keepsake letter...
         </p>
       </div>
@@ -347,15 +347,15 @@ export default function ViewPage({ params }: { params: Promise<{ id: string }> }
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold text-[#f5c7a9] bg-[#e879a9]/15 border border-[#e879a9]/30 px-3 py-1 rounded-full">
+                  <span className="inline-block text-[11px] tracking-[0.2em] uppercase font-bold text-[#00f0ff] bg-[#00f0ff]/15 border border-[#00f0ff]/30 px-3 py-1 rounded-full">
                     {state.occasion && state.occasion !== "1990s Mixtape Letter"
                       ? state.occasion
                       : themeMeta.defaultOccasion}
                   </span>
-                  <h1 className="text-4xl sm:text-5xl font-vintage-calligraphy text-white tracking-wide pt-1">
+                  <h1 className="text-3xl sm:text-4xl font-display-modern font-black text-white tracking-tight pt-1">
                     A Letter for {state.name}
                   </h1>
-                  <p className="text-sm text-[#cfc8e4] font-vintage-body italic leading-relaxed max-w-sm mx-auto">
+                  <p className="text-sm text-[#cfc8e4] font-editorial-modern leading-relaxed max-w-sm mx-auto">
                     {themeMeta.subtitle}
                   </p>
                 </div>

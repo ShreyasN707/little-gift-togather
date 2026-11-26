@@ -188,7 +188,7 @@ export default function CreatePage() {
   const [puzzleQuestion, setPuzzleQuestion] = useState("The celestial radiance of our connection:");
   const [puzzleAnswer, setPuzzleAnswer] = useState("LUMINOUS");
   const [letterText, setLetterText] = useState(VINTAGE_PRESETS[0].message);
-  const [fontChoice, setFontChoice] = useState<"calligraphy" | "script" | "serif">("calligraphy");
+  const [fontChoice, setFontChoice] = useState<"modern" | "editorial" | "serif" | "mono">("modern");
   const [message, setMessage] = useState(VINTAGE_PRESETS[0].ending);
   const [image, setImage] = useState<string | null>(null);
 
@@ -470,7 +470,7 @@ export default function CreatePage() {
                   </div>
                   <input
                     type="text"
-                    className="w-full px-4 py-3.5 rounded-2xl border border-white/15 focus:border-[#e879a9] focus:ring-2 focus:ring-[#e879a9]/25 bg-white/[0.06] text-white placeholder-white/30 font-vintage-calligraphy text-3xl sm:text-4xl outline-none transition-all"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-white/15 focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/25 bg-white/[0.06] text-white placeholder-white/30 font-display-modern font-bold text-2xl sm:text-3xl outline-none transition-all"
                     placeholder="e.g. Eleanor, Julian, My Beloved"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -580,24 +580,25 @@ export default function CreatePage() {
                 {/* Script Choice */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
                   <span className="text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Penmanship Script
+                    Typography Aesthetic
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {[
-                      { id: "calligraphy", label: "Pinyon Calligraphy" },
-                      { id: "script", label: "Great Vibes" },
-                      { id: "serif", label: "Cormorant Italic" },
+                      { id: "modern", label: "Display Modern" },
+                      { id: "editorial", label: "Chic Editorial" },
+                      { id: "mono", label: "Digital Mono" },
+                      { id: "serif", label: "Sculpted Serif" },
                     ].map((font) => (
                       <button
                         key={font.id}
                         type="button"
                         onClick={() => {
                           sounds.playPop();
-                          setFontChoice(font.id as "calligraphy" | "script" | "serif");
+                          setFontChoice(font.id as "modern" | "editorial" | "serif" | "mono");
                         }}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                           fontChoice === font.id
-                            ? "bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] border-transparent"
+                            ? "bg-gradient-to-r from-[#00f0ff] to-[#ff2d8d] text-[#090915] font-bold border-transparent shadow-[0_4px_15px_rgba(0,240,255,0.3)]"
                             : "bg-white/[0.05] text-[#dfd9ee] border-white/15 hover:border-white/35"
                         }`}
                       >
@@ -611,12 +612,14 @@ export default function CreatePage() {
                 <div>
                   <textarea
                     rows={7}
-                    className={`w-full p-5 rounded-2xl border border-white/15 focus:border-[#e879a9] focus:ring-2 focus:ring-[#e879a9]/25 bg-white/[0.06] text-white placeholder-white/30 outline-none transition-all leading-relaxed ${
+                    className={`w-full p-5 rounded-2xl border border-white/15 focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/25 bg-white/[0.06] text-white placeholder-white/30 outline-none transition-all leading-relaxed ${
                       fontChoice === "serif"
-                        ? "font-vintage-body italic text-xl"
-                        : fontChoice === "script"
-                        ? "font-vintage-script text-2xl"
-                        : "font-vintage-calligraphy text-3xl"
+                        ? "font-sculpted-serif text-lg"
+                        : fontChoice === "mono"
+                        ? "font-cyber-mono text-base"
+                        : fontChoice === "editorial"
+                        ? "font-editorial-modern text-lg"
+                        : "font-display-modern font-medium text-xl"
                     }`}
                     placeholder="In the stillness of this evening, I write to you..."
                     value={letterText}
@@ -673,7 +676,7 @@ export default function CreatePage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3.5 py-2 rounded-2xl border border-white/15 focus:border-[#e879a9] bg-white/[0.06] text-white font-vintage-calligraphy text-2xl outline-none transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-2xl border border-white/15 focus:border-[#00f0ff] bg-white/[0.06] text-white font-display-modern font-semibold text-lg outline-none transition-all"
                       placeholder="Yours always..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
