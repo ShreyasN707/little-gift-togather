@@ -31,6 +31,7 @@ import { RetroRadioLetter } from "@/components/RetroRadioLetter";
 import { sounds } from "@/lib/audio";
 
 const OCCASIONS = [
+  "Twilight Aurora Folio (Ethereal)",
   "Royal Victorian Dispatch (1890)",
   "Midnight Constellation Folio",
   "Botanical Herbarium Keepsake (1912)",
@@ -45,6 +46,19 @@ const OCCASIONS = [
 ];
 
 const VINTAGE_PRESETS = [
+  {
+    title: "Twilight Aurora (Ethereal)",
+    occasion: "Twilight Aurora Folio (Ethereal)",
+    envelopeStyle: "twilight-aurora",
+    letterStyle: "twilight-aurora",
+    waxSealId: "aurora-rose-quartz",
+    selectedBadges: ["guiding-star", "keeper-of-heart", "eternal-rose"],
+    message:
+      "Beneath the quiet twilight skies and shifting aurora ribbons, I sit thinking of the light you bring to every corner of my life.\n\nYou are the constellation I look for when the night grows still. Even in the silence between our words, know that you are cherished beyond all distance and measure.",
+    ending: "Yours under the eternal canopy of starlight, always.",
+    puzzleAnswer: "LUMINOUS",
+    puzzleQuestion: "The celestial radiance of our connection:",
+  },
   {
     title: "Royal Victorian (1890)",
     occasion: "Royal Victorian Dispatch (1890)",
@@ -162,17 +176,17 @@ const STEPS = [
 export default function CreatePage() {
   const [name, setName] = useState("Eleanor");
   const [occasion, setOccasion] = useState(OCCASIONS[0]);
-  const [envelopeStyle, setEnvelopeStyle] = useState("victorian-gilded");
-  const [letterStyle, setLetterStyle] = useState("royal-decree");
-  const [waxSealId, setWaxSealId] = useState("burgundy-monogram");
+  const [envelopeStyle, setEnvelopeStyle] = useState("twilight-aurora");
+  const [letterStyle, setLetterStyle] = useState("twilight-aurora");
+  const [waxSealId, setWaxSealId] = useState("aurora-rose-quartz");
   const [selectedBadges, setSelectedBadges] = useState<string[]>([
+    "guiding-star",
     "keeper-of-heart",
     "eternal-rose",
-    "secret-keeper",
   ]);
   const [puzzle, setPuzzle] = useState("memory");
-  const [puzzleQuestion, setPuzzleQuestion] = useState("The royal promise between our hearts:");
-  const [puzzleAnswer, setPuzzleAnswer] = useState("DEVOTION");
+  const [puzzleQuestion, setPuzzleQuestion] = useState("The celestial radiance of our connection:");
+  const [puzzleAnswer, setPuzzleAnswer] = useState("LUMINOUS");
   const [letterText, setLetterText] = useState(VINTAGE_PRESETS[0].message);
   const [fontChoice, setFontChoice] = useState<"calligraphy" | "script" | "serif">("calligraphy");
   const [message, setMessage] = useState(VINTAGE_PRESETS[0].ending);

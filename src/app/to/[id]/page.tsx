@@ -33,22 +33,23 @@ interface LetterState {
 const DEFAULT_DEMO: LetterState = {
   name: "Eleanor",
   theme: "linen-natural",
-  envelopeStyle: "victorian-gilded",
-  letterStyle: "royal-decree",
-  waxSeal: "burgundy-monogram",
-  selectedBadges: ["keeper-of-heart", "eternal-rose", "secret-keeper"],
+  envelopeStyle: "twilight-aurora",
+  letterStyle: "twilight-aurora",
+  waxSeal: "aurora-rose-quartz",
+  selectedBadges: ["guiding-star", "keeper-of-heart", "eternal-rose"],
   puzzle: "memory",
   puzzleQuestion: "Our favorite promise to keep:",
   puzzleAnswer: "ALWAYS",
   letterText:
-    "I compose this imperial dispatch and penned these lines in honor of our enduring bond.\n\nPress play on the receiver above, let the waltz fill the room, and know that your presence brings constant comfort to my thoughts. Thank you for making every ordinary day feel like a memory worth cherishing forever.",
+    "Beneath the quiet twilight skies and shifting aurora ribbons, I composed these lines in honor of our enduring bond.\n\nPress play on the receiver above, let the starlight chimes fill the room, and know that your presence brings constant comfort and wonder to my thoughts. Thank you for making every ordinary day feel like a memory worth cherishing forever.",
   fontChoice: "calligraphy",
-  message: "Yours with constant devotion and all my affection, always.",
+  message: "Yours under the eternal canopy of starlight, always.",
   image: "/vintage_keepsake.jpg",
-  occasion: "Royal Victorian Dispatch (1890)",
+  occasion: "Twilight Aurora Folio (Ethereal)",
 };
 
 function getThemeMeta(envelopeStyle?: string, letterStyleId?: string) {
+  const isAurora = envelopeStyle === "twilight-aurora" || letterStyleId === "twilight-aurora";
   const isVictorian = envelopeStyle === "victorian-gilded" || letterStyleId === "royal-decree";
   const isCelestial = envelopeStyle === "celestial-noir" || letterStyleId === "celestial-parchment";
   const isBotanical = envelopeStyle === "botanical-herbarium" || letterStyleId === "love-poem-folio";
@@ -56,6 +57,15 @@ function getThemeMeta(envelopeStyle?: string, letterStyleId?: string) {
   const isArtDeco = envelopeStyle === "art-deco-noir" || letterStyleId === "art-deco-gold";
   const isVinyl = envelopeStyle === "retro-vinyl-gold" || letterStyleId === "vintage-liner-notes";
   const isCyber = envelopeStyle === "cyber-holo-foil" || letterStyleId === "cyber-datapad";
+
+  if (isAurora) {
+    return {
+      icon: "✦",
+      defaultOccasion: "Twilight Aurora Folio • Ethereal",
+      subtitle: "A luminous velvet envelope illuminated by shifting aurora ribbons, carrying a stardust wireless letter.",
+      footer: "KEEPSAKE • TWILIGHT OBSERVATORY & AURORAL ATELIER",
+    };
+  }
 
   if (isArtDeco) {
     return {

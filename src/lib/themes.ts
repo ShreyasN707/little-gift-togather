@@ -8,6 +8,13 @@ export interface EnvelopeStyle {
 
 export const envelopeStyles: EnvelopeStyle[] = [
   {
+    id: "twilight-aurora",
+    name: "Twilight Aurora & Stardust",
+    tagline: "Ethereal velvet indigo with soft glowing violet-rose auroral gradients & champagne foil",
+    era: "Ethereal Twilight",
+    accent: "#E879A9",
+  },
+  {
     id: "vintage-airmail",
     name: "1924 Transatlantic Airmail",
     tagline: "Classic diagonal red & navy chevron border with London postmarks",
@@ -76,6 +83,15 @@ export interface LetterStyle {
 }
 
 export const letterStyles: LetterStyle[] = [
+  {
+    id: "twilight-aurora",
+    name: "Twilight Aurora & Rose Folio",
+    tagline: "Ethereal midnight violet folio adorned with stardust shimmer and champagne calligraphy",
+    paperBg: "bg-gradient-to-b from-[#18132b] via-[#201738] to-[#120d22]",
+    paperClass: "border-[#e879a9]/40 text-[#fdedf4] shadow-[0_0_35px_rgba(232,121,169,0.2)]",
+    textColor: "#fdedf4",
+    crest: "✦",
+  },
   {
     id: "aged-parchment",
     name: "Tea-Stained Aged Parchment",
@@ -227,6 +243,14 @@ export interface WaxSeal {
 }
 
 export const waxSeals: WaxSeal[] = [
+  {
+    id: "aurora-rose-quartz",
+    name: "Aurora Rose Quartz",
+    color: "from-[#e879a9] via-[#c084fc] to-[#8b6eff]",
+    borderColor: "#4a124a",
+    textColor: "#fed7aa",
+    symbol: "✦",
+  },
   {
     id: "burgundy-monogram",
     name: "Burgundy Signet",

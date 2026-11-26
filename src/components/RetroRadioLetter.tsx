@@ -29,7 +29,7 @@ export function RetroRadioLetter({
   selectedBadgeIds = ["keeper-of-heart", "eternal-rose", "first-class-love"],
   interactive = true,
 }: RetroRadioLetterProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(() => sounds.getIsPlaying());
   const [station, setStation] = useState<RadioStation>(sounds.getCurrentStation());
   const [activeTooltip, setActiveTooltip] = useState<VintageBadge | null>(null);
 
@@ -37,7 +37,7 @@ export function RetroRadioLetter({
   const isVictorian = envelopeStyle === "victorian-gilded" || letterStyle?.id === "royal-decree";
   const isCelestial = envelopeStyle === "celestial-noir" || letterStyle?.id === "celestial-parchment";
   const isBotanical = envelopeStyle === "botanical-herbarium" || letterStyle?.id === "love-poem-folio";
-  const isTypewriter = letterStyle?.id === "antique-typewriter";
+  const isAurora = envelopeStyle === "twilight-aurora" || letterStyle?.id === "twilight-aurora";
   const isTwine = envelopeStyle === "parchment-twine" || letterStyle?.id === "aged-parchment";
   const isArtDeco = envelopeStyle === "art-deco-noir" || letterStyle?.id === "art-deco-gold";
   const isVinyl = envelopeStyle === "retro-vinyl-gold" || letterStyle?.id === "vintage-liner-notes";
@@ -193,30 +193,30 @@ export function RetroRadioLetter({
         footerWatermark: "GATHERED IN MEMORY • WILD ROSE IMPRINT ⚘",
         pennedNote: "Penned in the conservatory gardens for",
       }
-    : isTypewriter
+    : isAurora
     ? {
-        id: "typewriter",
-        name: "1940s Field Dispatch Receiver",
-        era: "Circa 1942",
-        chassisBg: "bg-gradient-to-r from-[#171917] via-[#242622] to-[#171917]",
-        chassisBorder: "border-stone-500",
-        topLedgeBg: "bg-gradient-to-r from-[#222521] via-[#333731] to-[#222521]",
-        topLedgeBorder: "border-stone-300/40",
-        dialBg: "bg-[#0e0f0d] border-stone-600/60 text-amber-100",
-        dialRuler: "text-amber-400/70 font-mono tracking-widest",
-        needleColor: "#f97316",
-        screwColor: "bg-gradient-to-br from-stone-300 to-stone-500 border-stone-700",
+        id: "aurora",
+        name: "Luminescent Aurora Starlight Transceiver",
+        era: "Twilight Ethereal",
+        chassisBg: "bg-gradient-to-r from-[#120c24] via-[#241744] to-[#120c24]",
+        chassisBorder: "border-[#e879a9]",
+        topLedgeBg: "bg-gradient-to-r from-[#1a1235] via-[#33205e] to-[#1a1235]",
+        topLedgeBorder: "border-pink-400/50",
+        dialBg: "bg-[#0c0818] border-pink-400/60 text-pink-200",
+        dialRuler: "text-pink-300 font-mono tracking-widest",
+        needleColor: "#e879a9",
+        screwColor: "bg-gradient-to-br from-pink-300 to-purple-500 border-purple-950",
         soundBtnBg:
-          "bg-gradient-to-r from-[#2b2b29] via-[#3d3d3a] to-[#242422] text-amber-200 border-stone-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]",
-        soundBtnPlayLabel: "⌨ TRANSMIT ♫",
-        soundBtnPauseLabel: "❚❚ STOP",
-        stereoLed: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
-        tunerBtnBg: "bg-[#0f100e] text-stone-300 border-stone-500/50 hover:bg-[#1c1d1a]",
-        clampColor: "from-stone-300 via-stone-500 to-stone-800 border-stone-900",
-        crest: "⌨",
-        folioHeader: "SIGNAL CORPS • FIELD DISPATCH NO. 1942",
-        footerWatermark: "TRANSMITTED VIA TYPEWRITER DISPATCH ⌨",
-        pennedNote: "Typed on vintage bond paper for",
+          "bg-gradient-to-r from-[#c026d3] via-[#e879a9] to-[#9333ea] text-white font-bold border-pink-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]",
+        soundBtnPlayLabel: "✦ AURORA CHIME",
+        soundBtnPauseLabel: "❚❚ MUTE",
+        stereoLed: "bg-pink-400 shadow-[0_0_12px_#e879a9]",
+        tunerBtnBg: "bg-[#130b26] text-pink-200 border-pink-500/50 hover:bg-[#25154a]",
+        clampColor: "from-pink-300 via-purple-400 to-indigo-950 border-purple-950",
+        crest: "✦",
+        folioHeader: "STELLA NOCTIS • TWILIGHT AURORA FOLIO",
+        footerWatermark: "INSCRIBED UNDER AURORAL SKIES • ✦",
+        pennedNote: "Penned beneath shifting starlight for",
       }
     : isTwine
     ? {
@@ -272,7 +272,6 @@ export function RetroRadioLetter({
   useEffect(() => {
     // Automatically tune station to the chosen theme era
     sounds.setStationForTheme(theme.id);
-    setIsPlaying(sounds.getIsPlaying());
     const unsubscribe = sounds.subscribeStation((playing, currStation) => {
       setIsPlaying(playing);
       setStation(currStation);
@@ -383,7 +382,7 @@ export function RetroRadioLetter({
                     style={{ backgroundColor: theme.needleColor }}
                     animate={{
                       height: isPlaying
-                        ? [2, 3 + Math.sin(i * 1.1) * 7 + Math.random() * 4, 2]
+                        ? [2, 3 + Math.sin(i * 1.1) * 7 + ((i * 3) % 4), 2]
                         : 2,
                     }}
                     transition={{

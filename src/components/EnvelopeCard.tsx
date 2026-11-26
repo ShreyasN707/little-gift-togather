@@ -46,10 +46,21 @@ export function EnvelopeCard({
   const isArtDeco = envelopeStyle === "art-deco-noir";
   const isVinyl = envelopeStyle === "retro-vinyl-gold";
   const isCyber = envelopeStyle === "cyber-holo-foil";
+  const isAurora = envelopeStyle === "twilight-aurora";
 
   // Dynamic seal colors according to seal ID and envelope theme
   const sealColors =
-    seal.id === "deco-emerald" || isArtDeco
+    seal.id === "aurora-rose-quartz" || isAurora
+      ? {
+          grad1: "#f472b6",
+          grad2: "#e879a9",
+          grad3: "#a855f7",
+          grad4: "#581c87",
+          inner: "#701a75",
+          symbol: "✦",
+          accent: "#fed7aa",
+        }
+      : seal.id === "deco-emerald" || isArtDeco
       ? {
           grad1: "#059669",
           grad2: "#047857",
@@ -146,6 +157,8 @@ export function EnvelopeCard({
           className={`absolute inset-0 rounded-none shadow-2xl ${
             isAirmail
               ? "airmail-chevron-border"
+              : isAurora
+              ? "bg-gradient-to-br from-[#2a1b4e] via-[#1a1236] to-[#100b24] p-1.5 border border-[#e879a9]/60 shadow-[0_15px_35px_rgba(232,121,169,0.3)]"
               : isVictorian
               ? "bg-[#2b080f] p-2 border-2 border-amber-500/70 shadow-[0_15px_35px_rgba(0,0,0,0.85)]"
               : isArtDeco
@@ -164,7 +177,9 @@ export function EnvelopeCard({
           {/* Main Envelope Body */}
           <div
             className={`w-full h-full rounded-none relative overflow-hidden flex flex-col justify-between p-6 sm:p-8 border ${
-              isArtDeco
+              isAurora
+                ? "bg-gradient-to-br from-[#241744] via-[#191133] to-[#0d091d] text-[#fdedf4] border-[#e879a9]/50"
+                : isArtDeco
                 ? "bg-gradient-to-br from-[#16171e] via-[#0d0e13] to-[#050608] text-[#fef3c7] border-yellow-500/50"
                 : isVinyl
                 ? "bg-gradient-to-br from-[#f2ddba] via-[#e4c28f] to-[#d3a86c] text-[#241306] border-amber-800/40"
@@ -199,6 +214,18 @@ export function EnvelopeCard({
                   ✦ KEEPSAKE CHALLENGE PARCEL ✦
                 </span>
               </motion.div>
+            )}
+
+            {/* AURORA STARDUST (if Aurora style) */}
+            {isAurora && (
+              <div className="absolute inset-0 pointer-events-none opacity-75">
+                <span className="absolute top-3 left-6 text-[#f5c7a9] text-xs animate-pulse">✦</span>
+                <span className="absolute top-10 left-24 text-[#e879a9] text-[11px]">✧</span>
+                <span className="absolute bottom-6 right-12 text-[#f5c7a9] text-sm">✦</span>
+                <span className="absolute top-7 right-28 text-[#c084fc] text-xs">✧</span>
+                <span className="absolute bottom-10 left-12 text-[#e879a9] text-xs">☽</span>
+                <div className="absolute top-4 left-12 w-44 h-44 bg-gradient-to-br from-[#e879a9]/15 via-[#8b6eff]/15 to-transparent rounded-full filter blur-xl pointer-events-none" />
+              </div>
             )}
 
             {/* TWINE OVERLAY (if Twine style) */}
@@ -238,7 +265,9 @@ export function EnvelopeCard({
             {/* Inner Filigree / Frame */}
             <div
               className={`absolute inset-3 border pointer-events-none rounded-none ${
-                isVictorian
+                isAurora
+                  ? "border-[#e879a9]/40"
+                  : isVictorian
                   ? "border-amber-400/50"
                   : isCelestial
                   ? "border-cyan-400/30"
@@ -275,7 +304,9 @@ export function EnvelopeCard({
               <div className="relative transform rotate-2">
                 <div
                   className={`w-14 sm:w-16 h-18 sm:h-20 p-1 flex flex-col items-center justify-between rounded-none border border-dashed shadow-sm ${
-                    isCelestial
+                    isAurora
+                      ? "bg-[#251542] border-[#e879a9]/60 text-[#f5c7a9]"
+                      : isCelestial
                       ? "bg-[#141e30] border-cyan-400/50 text-cyan-200"
                       : isVictorian
                       ? "bg-[#5c1622] border-amber-400/70 text-amber-200"
@@ -287,7 +318,9 @@ export function EnvelopeCard({
                   }`}
                 >
                   <span className="text-[6.5px] tracking-[0.2em] font-vintage-serif uppercase font-bold opacity-80 text-center">
-                    {isBotanical
+                    {isAurora
+                      ? "STELLA NOCTIS"
+                      : isBotanical
                       ? "KEW HERBARIUM"
                       : isCelestial
                       ? "OBS. ROYAL"
@@ -299,10 +332,10 @@ export function EnvelopeCard({
                   </span>
                   <div className="w-9 h-11 border border-current/30 flex flex-col items-center justify-center">
                     <span className="text-xl">
-                      {isBotanical ? "⚘" : isCelestial ? "☽" : isVictorian ? "👑" : isTwine ? "⚜" : "✉"}
+                      {isAurora ? "✦" : isBotanical ? "⚘" : isCelestial ? "☽" : isVictorian ? "👑" : isTwine ? "⚜" : "✉"}
                     </span>
                     <span className="text-[7.5px] font-vintage-serif font-bold">
-                      {isVictorian ? "1890" : isCelestial ? "1888" : isBotanical ? "1912" : isTwine ? "1884" : "1924"}
+                      {isAurora ? "2026" : isVictorian ? "1890" : isCelestial ? "1888" : isBotanical ? "1912" : isTwine ? "1884" : "1924"}
                     </span>
                   </div>
                   <span className="text-[6.5px] font-vintage-serif uppercase tracking-widest font-bold opacity-80">
@@ -321,7 +354,9 @@ export function EnvelopeCard({
                   }`}
                 >
                   <span className="text-[5.5px] tracking-widest uppercase font-bold">
-                    {isVictorian
+                    {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                       ? "CHANCELLERY"
                       : isCelestial
                       ? "OBSERVATORY"
@@ -332,7 +367,9 @@ export function EnvelopeCard({
                       : "G.P.O. DESPATCH"}
                   </span>
                   <span className="text-[6.5px] font-mono font-bold my-0.5">
-                    {isVictorian
+                    {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                       ? "28 NOV 1890"
                       : isCelestial
                       ? "21 MAR 1888"
@@ -361,7 +398,9 @@ export function EnvelopeCard({
                 }`}
               >
                 <span className="text-[7.5px] tracking-[0.25em] font-vintage-serif font-bold uppercase">
-                  {isVictorian
+                  {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                     ? "ROYAL PRIVILEGE • CONFIDENTIAL"
                     : isCelestial
                     ? "ASTRONOMICAL • FIRST MAGNITUDE"
@@ -387,7 +426,9 @@ export function EnvelopeCard({
                     : "text-amber-950/70"
                 }`}
               >
-                {isVictorian
+                {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                   ? "To the Royal Presence of"
                   : isCelestial
                   ? "To the Starlight Presence of"
@@ -430,7 +471,9 @@ export function EnvelopeCard({
                     : "text-amber-900/80"
                 }`}
               >
-                {isVictorian
+                {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                   ? "Bearing Imperial Words & Royal Remembrance"
                   : isCelestial
                   ? "Carrying Cosmic Words Across the Night"
@@ -454,7 +497,9 @@ export function EnvelopeCard({
                   : "text-amber-950"
               }`}
             >
-              {isVictorian
+              {isAurora
+                ? "STELLA NOCTIS AURORAL FOLIO NO. 2026-AURORA"
+                : isVictorian
                 ? "ROYAL CHANCELLERY DESPATCH NO. 1890-R"
                 : isCelestial
                 ? "CELESTIAL FOLIO NO. 1888-ASTRO"
@@ -478,7 +523,9 @@ export function EnvelopeCard({
           style={{
             transformStyle: "preserve-3d",
             clipPath: "polygon(0 0, 100% 0, 50% 100%)",
-            backgroundColor: isArtDeco
+            backgroundColor: isAurora
+              ? "#1e1338"
+              : isArtDeco
               ? "#12141a"
               : isVinyl
               ? "#602c0c"
@@ -493,7 +540,9 @@ export function EnvelopeCard({
               : isTwine
               ? "#3a2012"
               : "#2b1418",
-            borderColor: isArtDeco
+            borderColor: isAurora
+              ? "#e879a9"
+              : isArtDeco
               ? "#facc15"
               : isVinyl
               ? "#f59e0b"

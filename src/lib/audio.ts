@@ -165,7 +165,7 @@ class SoundManager {
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.08);
-    } catch {}
+    } catch { }
   }
 
   // Radio static tuning noise
@@ -199,7 +199,7 @@ class SoundManager {
       gain.connect(ctx.destination);
 
       noise.start();
-    } catch {}
+    } catch { }
   }
 
   public nextStation() {
@@ -217,7 +217,7 @@ class SoundManager {
   public setStationForTheme(themeKey: string) {
     let targetIndex = 4; // default airmail
     if (themeKey === "victorian") targetIndex = 0;
-    else if (themeKey === "celestial") targetIndex = 1;
+    else if (themeKey === "celestial" || themeKey === "aurora" || themeKey === "twilight") targetIndex = 1;
     else if (themeKey === "botanical") targetIndex = 2;
     else if (themeKey === "twine") targetIndex = 3;
     else if (themeKey === "airmail") targetIndex = 4;
@@ -287,7 +287,7 @@ class SoundManager {
         osc.start(t);
         osc.stop(t + 0.048);
       });
-    } catch {}
+    } catch { }
   }
 
   public playChime(freq = 659.25) {
@@ -310,7 +310,7 @@ class SoundManager {
 
       osc.start(now);
       osc.stop(now + 0.45);
-    } catch {}
+    } catch { }
   }
 
   public playSealPop() {
@@ -334,7 +334,7 @@ class SoundManager {
         o.start(t);
         o.stop(t + 0.3);
       });
-    } catch {}
+    } catch { }
   }
 
   public playVictoryFanfare() {
@@ -351,7 +351,7 @@ class SoundManager {
         setTimeout(() => this.playChime(n.f), delay * 1000);
         delay += n.d;
       });
-    } catch {}
+    } catch { }
   }
 
   public toggleBgm(onStateChange?: (playing: boolean) => void) {
@@ -403,7 +403,7 @@ class SoundManager {
 
           noteIndex++;
         }
-      } catch {}
+      } catch { }
       this.bgmTimer = setTimeout(playNextNote, station.tempo);
     };
 
