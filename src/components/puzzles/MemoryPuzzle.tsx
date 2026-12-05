@@ -81,13 +81,12 @@ export function MemoryPuzzle({ onComplete }: { onComplete: () => void }) {
               whileHover={{ scale: isMatched ? 1 : 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => handleCardClick(i)}
-              className={`h-16 sm:h-20 rounded-2xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${
-                isMatched
-                  ? "bg-gradient-to-br from-[#e879a9]/25 to-[#8b6eff]/25 border-[#f5c7a9]/60 text-[#f5c7a9] shadow-[0_0_16px_rgba(232,121,169,0.2)]"
-                  : isFlipped
+              className={`h-16 sm:h-20 rounded-2xl flex items-center justify-center transition-all duration-200 relative select-none border cursor-pointer ${isMatched
+                ? "bg-gradient-to-br from-[#e879a9]/25 to-[#8b6eff]/25 border-[#f5c7a9]/60 text-[#f5c7a9] shadow-[0_0_16px_rgba(232,121,169,0.2)]"
+                : isFlipped
                   ? "bg-white/20 border-[#e879a9] text-white shadow-md"
                   : "bg-white/[0.06] hover:bg-white/[0.12] border-white/15 text-white/45"
-              }`}
+                }`}
             >
               {isFlipped ? (
                 <span className="text-2xl font-serif-editorial select-none">

@@ -668,14 +668,13 @@ export function RetroRadioLetter({
             {letterText && (
               <div className="antique-ruled-lines">
                 <p
-                  className={`whitespace-pre-wrap leading-relaxed ${
-                    fontChoice === "serif"
-                      ? "font-sculpted-serif text-sm sm:text-base leading-loose"
-                      : fontChoice === "mono"
+                  className={`whitespace-pre-wrap leading-relaxed ${fontChoice === "serif"
+                    ? "font-sculpted-serif text-sm sm:text-base leading-loose"
+                    : fontChoice === "mono"
                       ? "font-cyber-mono text-sm sm:text-base leading-relaxed tracking-tight"
                       : fontChoice === "clean"
-                      ? "font-sans-clean text-sm sm:text-base leading-relaxed font-normal"
-                      : "font-display-modern text-base sm:text-lg leading-relaxed font-medium"
+                        ? "font-sans-clean text-sm sm:text-base leading-relaxed font-normal"
+                        : "font-display-modern text-base sm:text-lg leading-relaxed font-medium"
                     }`}
                   style={{ color: letterStyle?.textColor || "#26150b" }}
                 >
