@@ -2,114 +2,106 @@
 
 @layer base {
   :root {
-    --background: #090915;
-    --foreground: #f4f5fc;
-    --surface: rgba(18, 17, 36, 0.78);
-    --border-subtle: rgba(255, 255, 255, 0.16);
-    --accent-electric: #00f0ff;
-    --accent-magenta: #ff2d8d;
-    --accent-violet: #8b5cf6;
-    --accent-amber: #ffb703;
-    --radius: 1rem;
+    --background: #f7f3ec;
+    --foreground: #1c1917;
+    --surface: #fffdf9;
+    --surface-muted: #efe9df;
+    --border-subtle: #e5ddd0;
+    --accent-wax: #b84a39;
+    --accent-sage: #3f624d;
+    --accent-brass: #a67c46;
+    --radius: 0.875rem;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Modern Creative Display Typography Classes (Non-Cursive) */
+/* Editorial & Printmaking Typography Classes (Non-Cursive) */
 .font-display-modern {
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'Newsreader', Georgia, serif;
+  letter-spacing: -0.015em;
 }
 
 .font-editorial-modern {
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: -0.01em;
+  font-family: 'Newsreader', Georgia, serif;
 }
 
 .font-sculpted-serif {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', Georgia, serif;
   letter-spacing: 0.04em;
 }
 
 .font-cyber-mono {
-  font-family: 'Space Mono', monospace;
-  letter-spacing: -0.02em;
-}
-
-/* Backward-compatible classes redefined without cursive */
-.font-vintage-calligraphy {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.font-vintage-script {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
   letter-spacing: -0.01em;
 }
 
+.font-vintage-calligraphy {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.font-vintage-script {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+}
+
 .font-vintage-heading {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
 }
 
 .font-vintage-serif {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', Georgia, serif;
 }
 
 .font-vintage-body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Newsreader', Georgia, serif;
 }
 
 .font-serif-editorial {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
 }
 
 .font-sans-clean {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Dreamy Twilight Aurora Backdrop */
+/* Sunlit Alabaster Linen Studio Backdrop */
 .atelier-studio-bg {
-  background-color: #0c0a18;
+  background-color: #f7f3ec;
   background-image:
-    radial-gradient(ellipse 80% 55% at 15% 5%, rgba(139, 110, 255, 0.22) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 12%, rgba(232, 121, 169, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 65% 55% at 50% 95%, rgba(245, 199, 169, 0.14) 0%, transparent 60%),
-    linear-gradient(180deg, #0e0b1d 0%, #090714 100%);
+    radial-gradient(ellipse 75% 50% at 10% 0%, rgba(184, 74, 57, 0.045) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 90% 10%, rgba(63, 98, 77, 0.05) 0%, transparent 55%),
+    linear-gradient(180deg, #f9f6f0 0%, #f3ede2 100%);
 }
 
-/* Frosted Twilight Preview Stage */
+/* Warm Drafting Mat Preview Stage */
 .dark-parchment-desk {
-  background:
-    radial-gradient(circle at 50% 25%, rgba(232, 121, 169, 0.12) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(139, 110, 255, 0.14) 0%, transparent 55%),
-    rgba(16, 13, 30, 0.78);
-  backdrop-filter: blur(20px);
+  background-color: #ebe3d5;
+  background-image:
+    radial-gradient(#d5cbb9 0.85px, transparent 0.85px);
+  background-size: 18px 18px;
 }
 
-/* Subtle fine starlight texture */
+/* Subtle fine paper fiber texture */
 .paper-texture {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.22'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
 }
 
-/* Frosted Glass Card */
+/* Warm Ivory Paper Card */
 .atelier-vellum {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: #fffdf9;
+  border: 1px solid #e5ddd0;
   box-shadow:
-    0 24px 60px -15px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(255, 255, 255, 0.13),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 1px 2px rgba(28, 25, 23, 0.04),
+    0 16px 40px -16px rgba(28, 25, 23, 0.1);
 }
 
 /* Authentic Tea-Stained Aged Parchment Paper (used inside RetroRadioLetter & EnvelopeCard) */
@@ -120,16 +112,16 @@
   box-shadow:
     inset 0 0 60px rgba(120, 85, 40, 0.22),
     inset 0 0 20px rgba(80, 50, 20, 0.3),
-    0 15px 35px -5px rgba(0, 0, 0, 0.35),
-    0 2px 10px rgba(0, 0, 0, 0.2);
+    0 15px 35px -5px rgba(0, 0, 0, 0.22),
+    0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
-/* Vintage Gold Foil Embossed Border */
+/* Gold Foil Embossed Border */
 .gold-embossed-border {
-  border: 1px solid rgba(197, 155, 72, 0.6);
+  border: 1px solid rgba(166, 124, 70, 0.55);
   box-shadow:
-    inset 0 0 0 1px rgba(197, 155, 72, 0.3),
-    inset 0 0 8px rgba(197, 155, 72, 0.15);
+    inset 0 0 0 1px rgba(166, 124, 70, 0.25),
+    inset 0 0 8px rgba(166, 124, 70, 0.12);
 }
 
 /* Classic 1920s Transatlantic Airmail Edge Border */
@@ -148,7 +140,7 @@
   padding: 6px;
 }
 
-/* Vintage Perforated Postage Stamp */
+/* Perforated Postage Stamp */
 .vintage-postage-stamp {
   background: #fbf6ec;
   border: 1px dashed #b59b75;
@@ -158,7 +150,7 @@
   position: relative;
 }
 
-/* Antique Album Photo Mounting Corners */
+/* Album Photo Mounting Corners */
 .antique-photo-corner-tl {
   position: absolute;
   top: -2px;
@@ -200,41 +192,31 @@
   z-index: 20;
 }
 
-/* Vintage molten wax seal with organic dripping edge */
+/* Molten wax seal */
 .vintage-molten-seal {
-  filter: drop-shadow(0 6px 12px rgba(20, 10, 5, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 6px 12px rgba(20, 10, 5, 0.35)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
   transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .vintage-molten-seal:hover {
   transform: scale(1.06) rotate(1deg);
-  filter: drop-shadow(0 10px 20px rgba(20, 10, 5, 0.55)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 10px 20px rgba(20, 10, 5, 0.45)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
 }
 
-/* Faint Victorian Stationery Ruled Lines */
+/* Faint Stationery Ruled Lines */
 .antique-ruled-lines {
   background-image: repeating-linear-gradient(
     transparent,
     transparent 33px,
-    rgba(168, 137, 98, 0.22) 33px,
-    rgba(168, 137, 98, 0.22) 34px
+    rgba(168, 137, 98, 0.2) 33px,
+    rgba(168, 137, 98, 0.2) 34px
   );
   line-height: 34px;
 }
 
-/* Deckle edge subtle ragged silhouette */
+/* Deckle edge subtle silhouette */
 .deckle-card {
   box-shadow:
-    0 1px 2px rgba(60, 40, 20, 0.1),
-    0 8px 24px -4px rgba(30, 20, 10, 0.25),
-    0 25px 50px -12px rgba(10, 5, 2, 0.35);
-}
-
-/* Authentic translucent aged masking tape holding photo to radio */
-.vintage-tape-strip {
-  background: rgba(246, 234, 208, 0.78);
-  backdrop-filter: blur(0.5px);
-  border-left: 2px dashed rgba(160, 120, 70, 0.45);
-  border-right: 2px dashed rgba(160, 120, 70, 0.45);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), inset 0 0 4px rgba(255, 255, 255, 0.4);
+    0 1px 2px rgba(60, 40, 20, 0.08),
+    0 8px 24px -4px rgba(60, 40, 20, 0.14);
 }

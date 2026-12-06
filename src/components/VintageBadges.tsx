@@ -13,8 +13,6 @@ interface VintageBadgesProps {
 
 export function VintageBadges({
   selectedBadgeIds = ["keeper-of-heart", "eternal-rose"],
-  interactive = false,
-  onToggleBadge,
 }: VintageBadgesProps) {
   const [activeTooltip, setActiveTooltip] = useState<VintageBadge | null>(null);
 

@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Eye,
   RefreshCw,
-  Sparkles,
   ArrowRight,
   ArrowLeft,
   Lock,
@@ -31,15 +30,14 @@ import { RetroRadioLetter } from "@/components/RetroRadioLetter";
 import { sounds } from "@/lib/audio";
 
 const OCCASIONS = [
-  "Twilight Aurora Folio (Ethereal)",
-  "Royal Victorian Dispatch (1890)",
-  "Midnight Constellation Folio",
   "Botanical Herbarium Keepsake (1912)",
   "Rustic Archival Keepsake (1884)",
   "Transatlantic Airmail (1924)",
+  "Royal Victorian Dispatch (1890)",
+  "Midnight Constellation Folio",
   "1925 Art Deco Speakeasy (Jazz Age)",
   "1974 Golden Vinyl Hi-Fi (Analog Studio)",
-  "Neo-Tokyo 2084 Quantum Folio (Cyberwave)",
+  "Twilight Aurora Folio (Ethereal)",
   "Love & Timeless Devotion",
   "A Distant Remembrance",
   "Milestone & Anniversary",
@@ -47,30 +45,69 @@ const OCCASIONS = [
 
 const VINTAGE_PRESETS = [
   {
-    title: "Twilight Aurora (Ethereal)",
-    occasion: "Twilight Aurora Folio (Ethereal)",
-    envelopeStyle: "twilight-aurora",
-    letterStyle: "twilight-aurora",
-    waxSealId: "aurora-rose-quartz",
-    selectedBadges: ["guiding-star", "keeper-of-heart", "eternal-rose"],
+    title: "Botanical Herbarium",
+    occasion: "Botanical Herbarium Keepsake (1912)",
+    envelopeStyle: "botanical-herbarium",
+    letterStyle: "love-poem-folio",
+    waxSealId: "forest-botanical",
+    selectedBadges: ["eternal-rose", "keeper-of-heart", "secret-keeper"],
     message:
-      "Beneath the quiet twilight skies and shifting aurora ribbons, I sit thinking of the light you bring to every corner of my life.\n\nYou are the constellation I look for when the night grows still. Even in the silence between our words, know that you are cherished beyond all distance and measure.",
-    ending: "Yours under the eternal canopy of starlight, always.",
-    puzzleAnswer: "LUMINOUS",
-    puzzleQuestion: "The celestial radiance of our connection:",
+      "Among all the rare blooms gathered in the gardens of memory, your friendship is the one that never withers.\n\nLike pressed petals preserved between the pages of an antique folio, every shared laugh and quiet kindness remains as vibrant as the day it was given.",
+    ending: "With timeless tenderness and fond remembrance,",
+    puzzleAnswer: "ROSE",
+    puzzleQuestion: "The wild blossom preserved in our memories:",
   },
   {
-    title: "Royal Victorian (1890)",
+    title: "Rustic Parchment",
+    occasion: "Rustic Archival Keepsake (1884)",
+    envelopeStyle: "parchment-twine",
+    letterStyle: "aged-parchment",
+    waxSealId: "terracotta-wax",
+    selectedBadges: ["keeper-of-heart", "secret-keeper", "first-class-love"],
+    message:
+      "I write these lines by the hearth fire after a long journey across the miles.\n\nNo distance or passing year can dim the gratitude I hold for you. You have been a steady anchor and an open heart, and my thoughts return to you as surely as dawn follows dusk.",
+    ending: "Yours across every frontier, always.",
+    puzzleAnswer: "ALWAYS",
+    puzzleQuestion: "The enduring promise between our hearts:",
+  },
+  {
+    title: "Transatlantic Airmail",
+    occasion: "Transatlantic Airmail (1924)",
+    envelopeStyle: "vintage-airmail",
+    letterStyle: "aged-parchment",
+    waxSealId: "burgundy-monogram",
+    selectedBadges: ["first-class-love", "keeper-of-heart", "guiding-star"],
+    message:
+      "Carried across the ocean on the wings of the morning post, this letter arrives with all the speed the airmail service allows.\n\nThough continents and seas lie between us, every note on this shortwave frequency carries my warmest thoughts directly to you.",
+    ending: "Dispatched with first-class priority and fondness,",
+    puzzleAnswer: "YOU",
+    puzzleQuestion: "The destination of all my fondest thoughts:",
+  },
+  {
+    title: "Royal Victorian",
     occasion: "Royal Victorian Dispatch (1890)",
     envelopeStyle: "victorian-gilded",
     letterStyle: "royal-decree",
     waxSealId: "burgundy-monogram",
     selectedBadges: ["keeper-of-heart", "eternal-rose", "secret-keeper"],
     message:
-      "I compose this royal dispatch in honor of our enduring bond. In a world of fleeting moments, the dignity and warmth of your presence remains my greatest comfort.\n\nMay the waltz playing above and these handwritten words remind you of my steadfast devotion, sealed in perpetuity in the royal court of memory.",
+      "I compose this royal dispatch in honor of our enduring bond. In a world of fleeting moments, the dignity and warmth of your presence remains my greatest comfort.\n\nMay the waltz playing above and these penned words remind you of my steadfast devotion, sealed in perpetuity in the royal court of memory.",
     ending: "Ever with imperial respect and affection, yours faithfully.",
     puzzleAnswer: "DEVOTION",
     puzzleQuestion: "The royal promise between our hearts:",
+  },
+  {
+    title: "1974 Golden Vinyl",
+    occasion: "1974 Golden Vinyl Hi-Fi (Analog Studio)",
+    envelopeStyle: "retro-vinyl-gold",
+    letterStyle: "vintage-liner-notes",
+    waxSealId: "amber-vinyl-wax",
+    selectedBadges: ["golden-vinyl", "keeper-of-heart", "secret-keeper"],
+    message:
+      "Recorded in warm analog fidelity and pressed onto virgin vinyl, these words were written to the gentle crackle of a turntable spinning at 33 RPM.\n\nLike the timeless soul records we return to when evening falls, your companionship is the warmth that makes life sound so completely right.",
+    ending: "Cut straight to tape with everlasting affection,",
+    puzzleAnswer: "HARMONY",
+    puzzleQuestion: "The warm chord that binds our hearts:",
   },
   {
     title: "Midnight Constellation",
@@ -86,46 +123,7 @@ const VINTAGE_PRESETS = [
     puzzleQuestion: "What guides our journey across the night:",
   },
   {
-    title: "Botanical Herbarium (1912)",
-    occasion: "Botanical Herbarium Keepsake (1912)",
-    envelopeStyle: "botanical-herbarium",
-    letterStyle: "love-poem-folio",
-    waxSealId: "forest-botanical",
-    selectedBadges: ["eternal-rose", "keeper-of-heart", "secret-keeper"],
-    message:
-      "Among all the rare blooms gathered in the gardens of memory, your friendship is the one that never withers.\n\nLike pressed petals preserved between the pages of an antique folio, every shared laugh and quiet kindness remains as vibrant as the day it was given.",
-    ending: "With timeless tenderness and fond remembrance,",
-    puzzleAnswer: "ROSE",
-    puzzleQuestion: "The wild blossom preserved in our memories:",
-  },
-  {
-    title: "Rustic Parchment (1884)",
-    occasion: "Rustic Archival Keepsake (1884)",
-    envelopeStyle: "parchment-twine",
-    letterStyle: "aged-parchment",
-    waxSealId: "terracotta-wax",
-    selectedBadges: ["keeper-of-heart", "secret-keeper", "first-class-love"],
-    message:
-      "I write these lines by the hearth fire after a long journey across the miles.\n\nNo distance or passing year can dim the gratitude I hold for you. You have been a steady anchor and an open heart, and my thoughts return to you as surely as dawn follows dusk.",
-    ending: "Yours across every frontier, always.",
-    puzzleAnswer: "ALWAYS",
-    puzzleQuestion: "The enduring promise between our hearts:",
-  },
-  {
-    title: "Transatlantic Airmail (1924)",
-    occasion: "Transatlantic Airmail (1924)",
-    envelopeStyle: "vintage-airmail",
-    letterStyle: "aged-parchment",
-    waxSealId: "burgundy-monogram",
-    selectedBadges: ["first-class-love", "keeper-of-heart", "guiding-star"],
-    message:
-      "Carried across the ocean on the wings of the morning post, this letter arrives with all the speed the airmail service allows.\n\nThough continents and seas lie between us, every note on this shortwave frequency carries my warmest thoughts directly to you.",
-    ending: "Dispatched with first-class priority and fondness,",
-    puzzleAnswer: "YOU",
-    puzzleQuestion: "The destination of all my fondest thoughts:",
-  },
-  {
-    title: "1925 Art Deco Speakeasy",
+    title: "1925 Art Deco",
     occasion: "1925 Art Deco Speakeasy (Jazz Age)",
     envelopeStyle: "art-deco-noir",
     letterStyle: "art-deco-gold",
@@ -137,58 +135,32 @@ const VINTAGE_PRESETS = [
     puzzleAnswer: "GATSBY",
     puzzleQuestion: "The golden spirit of the Roaring Twenties:",
   },
-  {
-    title: "1974 Golden Vinyl Hi-Fi",
-    occasion: "1974 Golden Vinyl Hi-Fi (Analog Studio)",
-    envelopeStyle: "retro-vinyl-gold",
-    letterStyle: "vintage-liner-notes",
-    waxSealId: "amber-vinyl-wax",
-    selectedBadges: ["golden-vinyl", "keeper-of-heart", "secret-keeper"],
-    message:
-      "Recorded in warm analog fidelity and pressed onto virgin vinyl, these words were written to the gentle crackle of a turntable spinning at 33 RPM.\n\nLike the timeless soul records we return to when evening falls, your companionship is the warmth that makes life sound so completely right.",
-    ending: "Cut straight to tape with everlasting affection,",
-    puzzleAnswer: "HARMONY",
-    puzzleQuestion: "The warm chord that binds our hearts:",
-  },
-  {
-    title: "Neo-Tokyo 2084 Cyberwave",
-    occasion: "Neo-Tokyo 2084 Quantum Folio (Cyberwave)",
-    envelopeStyle: "cyber-holo-foil",
-    letterStyle: "cyber-datapad",
-    waxSealId: "neon-cyber-core",
-    selectedBadges: ["cyber-core", "guiding-star", "secret-keeper"],
-    message:
-      "Transmitted via encrypted quantum relay across the rain-slicked towers of Neo-Tokyo, this data-packet carries an indelible memory core.\n\nNo neural interference or distance in cyberspace can overwrite the resonance of our connection. You remain my constant coordinate in an infinite digital sky.",
-    ending: "Connected through every dimension, in sync forever.",
-    puzzleAnswer: "NEXUS",
-    puzzleQuestion: "The encrypted link between our memories:",
-  },
 ];
 
 const STEPS = [
   { id: "recipient", num: "01", label: "Recipient", icon: User },
-  { id: "letter", num: "02", label: "Stationery", icon: Feather },
+  { id: "letter", num: "02", label: "Letter", icon: Feather },
   { id: "envelope", num: "03", label: "Envelope", icon: Mail },
-  { id: "badges", num: "04", label: "Badges & Seal", icon: Award },
-  { id: "lock", num: "05", label: "Cipher Lock", icon: Lock },
+  { id: "badges", num: "04", label: "Seals", icon: Award },
+  { id: "lock", num: "05", label: "Lock & Send", icon: Lock },
 ] as const;
 
 export default function CreatePage() {
   const [name, setName] = useState("Eleanor");
   const [occasion, setOccasion] = useState(OCCASIONS[0]);
-  const [envelopeStyle, setEnvelopeStyle] = useState("twilight-aurora");
-  const [letterStyle, setLetterStyle] = useState("twilight-aurora");
-  const [waxSealId, setWaxSealId] = useState("aurora-rose-quartz");
+  const [envelopeStyle, setEnvelopeStyle] = useState("botanical-herbarium");
+  const [letterStyle, setLetterStyle] = useState("love-poem-folio");
+  const [waxSealId, setWaxSealId] = useState("forest-botanical");
   const [selectedBadges, setSelectedBadges] = useState<string[]>([
-    "guiding-star",
-    "keeper-of-heart",
     "eternal-rose",
+    "keeper-of-heart",
+    "secret-keeper",
   ]);
   const [puzzle, setPuzzle] = useState("memory");
-  const [puzzleQuestion, setPuzzleQuestion] = useState("The celestial radiance of our connection:");
-  const [puzzleAnswer, setPuzzleAnswer] = useState("LUMINOUS");
+  const [puzzleQuestion, setPuzzleQuestion] = useState("The wild blossom preserved in our memories:");
+  const [puzzleAnswer, setPuzzleAnswer] = useState("ROSE");
   const [letterText, setLetterText] = useState(VINTAGE_PRESETS[0].message);
-  const [fontChoice, setFontChoice] = useState<"modern" | "editorial" | "serif" | "mono">("modern");
+  const [fontChoice, setFontChoice] = useState<"modern" | "editorial" | "serif" | "mono">("editorial");
   const [message, setMessage] = useState(VINTAGE_PRESETS[0].ending);
   const [image, setImage] = useState<string | null>(null);
 
@@ -241,7 +213,7 @@ export default function CreatePage() {
           const ctx = canvas.getContext("2d");
           if (ctx) {
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressedBase64 = canvas.toDataURL("image/jpeg", 0.6);
+            const compressedBase64 = canvas.toDataURL("image/jpeg", 0.65);
             setImage(compressedBase64);
           }
         };
@@ -257,7 +229,7 @@ export default function CreatePage() {
       return;
     }
     if (!letterText.trim() && !image) {
-      alert("Please compose a letter or attach an archival photograph.");
+      alert("Please compose a letter or attach a photograph.");
       return;
     }
 
@@ -289,33 +261,25 @@ export default function CreatePage() {
       }
     }
 
-    let fallbackHash = "";
     try {
-      const jsonStr = JSON.stringify(letterState);
-      fallbackHash = btoa(encodeURIComponent(jsonStr));
-    } catch {}
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
-
-    try {
-      const response = await fetch("https://bytebin.lucko.me/post", {
+      const response = await fetch("/api/letters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(letterState),
-        signal: controller.signal,
       });
 
-      clearTimeout(timeoutId);
-      if (!response.ok) throw new Error("Failed to post to bytebin");
-
+      if (!response.ok) throw new Error("Short link API failed");
       const data = await response.json();
-      const url = `${window.location.origin}/to/${data.key}`;
-      setPublishedUrl(url);
+      const shortUrl = `${window.location.origin}/to/${data.id}`;
+      setPublishedUrl(shortUrl);
       sounds.playVictoryFanfare();
     } catch (error) {
-      clearTimeout(timeoutId);
-      console.warn("Bytebin upload failed or timed out, using URL hash fallback:", error);
+      console.warn("Short link API failed, using hash fallback:", error);
+      let fallbackHash = "";
+      try {
+        const jsonStr = JSON.stringify(letterState);
+        fallbackHash = btoa(encodeURIComponent(jsonStr));
+      } catch {}
       const url = `${window.location.origin}/to/preview#data=${fallbackHash}`;
       setPublishedUrl(url);
       sounds.playVictoryFanfare();
@@ -342,33 +306,25 @@ export default function CreatePage() {
   };
 
   return (
-    <div className="min-h-screen atelier-studio-bg text-[#faf8ff] relative overflow-x-hidden">
-      {/* Subtle Starlight Texture */}
-      <div className="fixed inset-0 paper-texture pointer-events-none opacity-25 z-0" />
+    <div className="min-h-screen atelier-studio-bg text-[#1C1917] relative overflow-x-hidden">
+      <div className="fixed inset-0 paper-texture pointer-events-none opacity-40 z-0" />
 
-      {/* Top Frosted Glass Header */}
-      <header className="relative z-20 border-b border-white/10 bg-[#0e0b1d]/70 backdrop-blur-xl sticky top-0">
+      {/* Clean Editorial Header */}
+      <header className="relative z-20 border-b border-[#E5DDD0] bg-[#FAF7F2]/90 backdrop-blur-md sticky top-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#e879a9] via-[#c084fc] to-[#f5c7a9] text-[#130d1e] flex items-center justify-center shadow-[0_4px_20px_rgba(232,121,169,0.35)] text-base">
-              ✦
-            </div>
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-base sm:text-lg font-vintage-serif tracking-[0.22em] text-white font-bold">
-                  KEEPSAKE
-                </h1>
-                <span className="hidden sm:inline-block text-[10px] tracking-[0.16em] uppercase text-[#f5c7a9] bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full font-semibold">
-                  Aurora Studio
-                </span>
-              </div>
-            </div>
+          <div className="flex items-baseline gap-3">
+            <h1 className="text-xl sm:text-2xl font-display-modern font-semibold tracking-tight text-[#1C1917]">
+              Keepsake
+            </h1>
+            <span className="hidden sm:inline-block text-xs text-[#78716C] border-l border-[#DED5C5] pl-3">
+              Bespoke Letters &amp; Sealed Envelopes
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs text-[#dfd9ee] font-medium">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EFE9DF] border border-[#E2D9C9] text-xs text-[#57534E] font-medium">
               <span
-                className="w-2.5 h-2.5 rounded-full border border-white/30"
+                className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: currentEnvelope.accent }}
               />
               <span className="truncate max-w-[170px]">{currentEnvelope.name}</span>
@@ -378,7 +334,7 @@ export default function CreatePage() {
               href="/to/demo"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] hover:brightness-110 transition-all flex items-center gap-2 cursor-pointer shadow-[0_6px_20px_rgba(232,121,169,0.28)]"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#1C1917] text-[#FAF7F2] hover:bg-[#332E2A] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>View Sample</span>
@@ -388,18 +344,17 @@ export default function CreatePage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10 space-y-6">
-        {/* Quick-Start Era Presets Strip */}
+        {/* Curated Editions Strip */}
         <section className="space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-[#f5c7a9] font-bold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#e879a9]" />
-              Quick-Start Themes
+          <div className="flex items-center justify-between px-0.5">
+            <span className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-semibold">
+              Curated Editions
             </span>
-            <span className="text-xs text-[#b5add0] hidden sm:inline">
-              Instantly configures stationery, envelope, wax seal &amp; radio frequency
+            <span className="text-xs text-[#8C8275] hidden sm:inline">
+              Select a preset to configure paper, envelope, seal &amp; radio station
             </span>
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1.5">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
             {VINTAGE_PRESETS.map((preset, i) => {
               const isMatch =
                 envelopeStyle === preset.envelopeStyle && letterStyle === preset.letterStyle;
@@ -408,10 +363,10 @@ export default function CreatePage() {
                   key={i}
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition-all cursor-pointer shrink-0 ${
                     isMatch
-                      ? "bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] border-transparent shadow-[0_6px_20px_rgba(232,121,169,0.3)]"
-                      : "bg-white/[0.06] text-[#dfd9ee] border-white/15 hover:bg-white/[0.12] hover:border-white/30"
+                      ? "bg-[#B84A39] text-[#FFFDF9] border-[#B84A39] shadow-xs"
+                      : "bg-[#FFFDF9] text-[#44403C] border-[#E2D9C9] hover:border-[#B84A39]/50 hover:text-[#1C1917]"
                   }`}
                 >
                   {preset.title}
@@ -422,11 +377,11 @@ export default function CreatePage() {
         </section>
 
         {/* Main 2-Column Studio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT: Frosted Glass Composer */}
-          <div className="lg:col-span-7 atelier-vellum rounded-3xl p-5 sm:p-8 space-y-7 text-[#faf8ff]">
-            {/* Step Progress Rail */}
-            <nav className="grid grid-cols-5 gap-1.5 p-1.5 bg-black/25 rounded-2xl border border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {/* LEFT: Warm Ivory Composer */}
+          <div className="lg:col-span-7 atelier-vellum rounded-2xl p-5 sm:p-8 space-y-7 text-[#1C1917]">
+            {/* Step Progress Tabs */}
+            <nav className="grid grid-cols-5 gap-1 p-1 bg-[#EFE9DF] rounded-xl border border-[#E5DDD0]">
               {STEPS.map((step) => {
                 const Icon = step.icon;
                 const isActive = activeStep === step.id;
@@ -438,13 +393,13 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep(step.id);
                     }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-[#e879a9]/25 to-[#8b6eff]/25 text-white border border-[#e879a9]/40 shadow-sm"
-                        : "text-[#b5add0] hover:text-white hover:bg-white/[0.05]"
+                        ? "bg-[#FFFDF9] text-[#1C1917] shadow-xs border border-[#E5DDD0]"
+                        : "text-[#78716C] hover:text-[#1C1917]"
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#f5c7a9]" : "opacity-65"}`} />
+                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#B84A39]" : "opacity-65"}`} />
                     <span className="hidden md:inline truncate">{step.label}</span>
                     <span className="md:hidden text-[11px]">{step.num}</span>
                   </button>
@@ -455,22 +410,22 @@ export default function CreatePage() {
             {/* STEP 1: RECIPIENT */}
             {activeStep === "recipient" && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
+                    <label className="text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
                       Recipient Name
                     </label>
-                    <span className="text-xs text-[#b5add0]">
-                      Shown on envelope &amp; salutation
+                    <span className="text-xs text-[#8C8275]">
+                      Printed on envelope &amp; salutation
                     </span>
                   </div>
                   <input
                     type="text"
-                    className="w-full px-4 py-3.5 rounded-2xl border border-white/15 focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/25 bg-white/[0.06] text-white placeholder-white/30 font-display-modern font-bold text-2xl sm:text-3xl outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-[#DED5C5] focus:border-[#B84A39] focus:ring-2 focus:ring-[#B84A39]/15 bg-[#FAF7F2] text-[#1C1917] placeholder-[#A8A29E] font-display-modern font-medium text-2xl sm:text-3xl outline-none transition-all"
                     placeholder="e.g. Eleanor, Julian, My Beloved"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -478,8 +433,8 @@ export default function CreatePage() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Classification / Occasion
+                  <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                    Occasion / Dispatch Note
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {OCCASIONS.map((occ) => {
@@ -492,10 +447,10 @@ export default function CreatePage() {
                             sounds.playPop();
                             setOccasion(occ);
                           }}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
                             selected
-                              ? "bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] border-transparent font-semibold shadow-sm"
-                              : "bg-white/[0.05] text-[#dfd9ee] border-white/15 hover:border-white/35"
+                              ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917]"
+                              : "bg-[#FAF7F2] text-[#57534E] border-[#E2D9C9] hover:border-[#A8A29E] hover:text-[#1C1917]"
                           }`}
                         >
                           {occ}
@@ -512,25 +467,25 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("letter");
                     }}
-                    className="w-full py-3.5 px-6 bg-gradient-to-r from-[#e879a9] via-[#c084fc] to-[#8b6eff] hover:brightness-110 text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-[0_10px_30px_rgba(139,110,255,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 px-6 bg-[#B84A39] hover:bg-[#A03E2F] text-[#FFFDF9] rounded-xl text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Continue to Stationery &amp; Prose</span>
+                    <span>Continue to Letter</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </motion.div>
             )}
 
-            {/* STEP 2: STATIONERY & PROSE */}
+            {/* STEP 2: LETTER & PHOTO */}
             {activeStep === "letter" && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
                 {/* Stationery Paper Picker */}
                 <div className="space-y-2.5">
-                  <label className="text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9] block">
+                  <label className="text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E] block">
                     Stationery Paper ({letterStyles.length} Styles)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -539,7 +494,8 @@ export default function CreatePage() {
                       const isDarkPaper =
                         style.id === "celestial-parchment" ||
                         style.id === "art-deco-gold" ||
-                        style.id === "cyber-datapad";
+                        style.id === "cyber-datapad" ||
+                        style.id === "twilight-aurora";
                       return (
                         <button
                           key={style.id}
@@ -548,26 +504,26 @@ export default function CreatePage() {
                             sounds.playPop();
                             setLetterStyle(style.id);
                           }}
-                          className={`p-3 rounded-2xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
+                          className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
                             isSelected
-                              ? "border-[#e879a9] bg-[#e879a9]/15 ring-1 ring-[#e879a9]/35 shadow-sm"
-                              : "border-white/12 bg-white/[0.04] hover:border-white/30"
+                              ? "border-[#B84A39] bg-[#B84A39]/[0.06] ring-1 ring-[#B84A39]/30"
+                              : "border-[#E5DDD0] bg-[#FAF7F2] hover:border-[#C7BBA7]"
                           }`}
                         >
                           <div
-                            className={`w-10 h-10 rounded-xl border flex items-center justify-center text-lg shrink-0 ${
+                            className={`w-10 h-10 rounded-lg border flex items-center justify-center text-base shrink-0 ${
                               isDarkPaper
-                                ? "bg-[#161b26] border-amber-400/40 text-amber-200"
-                                : "bg-[#f6eedb] border-[#d6c6ac] text-[#26170e]"
+                                ? "bg-[#1C1917] border-[#44403C] text-[#F5EFE6]"
+                                : "bg-[#F6EEDB] border-[#D6C6AC] text-[#26170E]"
                             }`}
                           >
                             {style.crest}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-bold text-white truncate">
+                            <h4 className="text-xs font-semibold text-[#1C1917] truncate">
                               {style.name}
                             </h4>
-                            <p className="text-[11px] text-[#b5add0] line-clamp-1">
+                            <p className="text-[11px] text-[#78716C] line-clamp-1">
                               {style.tagline}
                             </p>
                           </div>
@@ -577,17 +533,17 @@ export default function CreatePage() {
                   </div>
                 </div>
 
-                {/* Script Choice */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-                  <span className="text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Typography Aesthetic
+                {/* Typography Choice */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5DDD0]">
+                  <span className="text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                    Letter Typeface
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {[
-                      { id: "modern", label: "Display Modern" },
-                      { id: "editorial", label: "Chic Editorial" },
-                      { id: "mono", label: "Digital Mono" },
-                      { id: "serif", label: "Sculpted Serif" },
+                      { id: "editorial", label: "Newsreader Editorial" },
+                      { id: "modern", label: "Clean Sans" },
+                      { id: "serif", label: "Classic Serif" },
+                      { id: "mono", label: "Typewriter Mono" },
                     ].map((font) => (
                       <button
                         key={font.id}
@@ -596,10 +552,10 @@ export default function CreatePage() {
                           sounds.playPop();
                           setFontChoice(font.id as "modern" | "editorial" | "serif" | "mono");
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
                           fontChoice === font.id
-                            ? "bg-gradient-to-r from-[#00f0ff] to-[#ff2d8d] text-[#090915] font-bold border-transparent shadow-[0_4px_15px_rgba(0,240,255,0.3)]"
-                            : "bg-white/[0.05] text-[#dfd9ee] border-white/15 hover:border-white/35"
+                            ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917]"
+                            : "bg-[#FAF7F2] text-[#57534E] border-[#E2D9C9] hover:border-[#A8A29E]"
                         }`}
                       >
                         {font.label}
@@ -612,14 +568,14 @@ export default function CreatePage() {
                 <div>
                   <textarea
                     rows={7}
-                    className={`w-full p-5 rounded-2xl border border-white/15 focus:border-[#00f0ff] focus:ring-2 focus:ring-[#00f0ff]/25 bg-white/[0.06] text-white placeholder-white/30 outline-none transition-all leading-relaxed ${
+                    className={`w-full p-4 rounded-xl border border-[#DED5C5] focus:border-[#B84A39] focus:ring-2 focus:ring-[#B84A39]/15 bg-[#FAF7F2] text-[#1C1917] placeholder-[#A8A29E] outline-none transition-all leading-relaxed ${
                       fontChoice === "serif"
-                        ? "font-sculpted-serif text-lg"
+                        ? "font-sculpted-serif text-base"
                         : fontChoice === "mono"
-                        ? "font-cyber-mono text-base"
-                        : fontChoice === "editorial"
-                        ? "font-editorial-modern text-lg"
-                        : "font-display-modern font-medium text-xl"
+                        ? "font-cyber-mono text-sm"
+                        : fontChoice === "modern"
+                        ? "font-sans-clean text-base"
+                        : "font-editorial-modern text-lg"
                     }`}
                     placeholder="In the stillness of this evening, I write to you..."
                     value={letterText}
@@ -630,12 +586,12 @@ export default function CreatePage() {
                 {/* Photo Attachment & Valediction */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                      Polaroid Photograph
+                    <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                      Mounted Photograph
                     </label>
                     <div className="flex items-center gap-3">
-                      <label className="flex-1 cursor-pointer px-4 py-2.5 rounded-2xl border border-dashed border-white/25 hover:border-[#e879a9] bg-white/[0.05] text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors">
-                        <Upload className="w-3.5 h-3.5 text-[#f5c7a9]" />
+                      <label className="flex-1 cursor-pointer px-4 py-2.5 rounded-xl border border-dashed border-[#C7BBA7] hover:border-[#B84A39] bg-[#FAF7F2] text-xs font-medium text-[#44403C] flex items-center justify-center gap-2 transition-colors">
+                        <Upload className="w-3.5 h-3.5 text-[#B84A39]" />
                         <span>{image ? "Replace Photo" : "Attach Photo"}</span>
                         <input
                           type="file"
@@ -647,11 +603,11 @@ export default function CreatePage() {
 
                       {image && (
                         <div className="flex items-center gap-2">
-                          <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/25 bg-white p-0.5 shadow-xs">
+                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#DED5C5] bg-white p-0.5">
                             <img
                               src={image}
                               alt="Preview"
-                              className="w-full h-full object-cover rounded-lg"
+                              className="w-full h-full object-cover rounded"
                             />
                           </div>
                           <button
@@ -660,7 +616,7 @@ export default function CreatePage() {
                               sounds.playPop();
                               setImage(null);
                             }}
-                            className="p-2 rounded-xl text-[#e879a9] hover:bg-[#e879a9]/15 transition-colors cursor-pointer"
+                            className="p-2 rounded-lg text-[#B84A39] hover:bg-[#B84A39]/10 transition-colors cursor-pointer"
                             title="Remove photograph"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -671,12 +627,12 @@ export default function CreatePage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                      Valediction / P.S.
+                    <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                      Sign-off / Valediction
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3.5 py-2.5 rounded-2xl border border-white/15 focus:border-[#00f0ff] bg-white/[0.06] text-white font-display-modern font-semibold text-lg outline-none transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#DED5C5] focus:border-[#B84A39] bg-[#FAF7F2] text-[#1C1917] font-editorial-modern text-base outline-none transition-all"
                       placeholder="Yours always..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
@@ -691,7 +647,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("recipient");
                     }}
-                    className="px-4 py-3.5 rounded-2xl border border-white/15 text-[#dfd9ee] hover:bg-white/10 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-xl border border-[#DED5C5] text-[#57534E] hover:bg-[#EFE9DF] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -702,7 +658,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("envelope");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-gradient-to-r from-[#e879a9] via-[#c084fc] to-[#8b6eff] hover:brightness-110 text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-[0_10px_30px_rgba(139,110,255,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#B84A39] hover:bg-[#A03E2F] text-[#FFFDF9] rounded-xl text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Choose Envelope</span>
                     <ArrowRight className="w-4 h-4" />
@@ -714,13 +670,13 @@ export default function CreatePage() {
             {/* STEP 3: ENVELOPE STYLES */}
             {activeStep === "envelope" && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Envelope Architecture ({envelopeStyles.length} Editions)
+                  <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                    Envelope Style ({envelopeStyles.length} Editions)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {envelopeStyles.map((env) => {
@@ -733,10 +689,10 @@ export default function CreatePage() {
                             sounds.playPop();
                             setEnvelopeStyle(env.id);
                           }}
-                          className={`p-4 rounded-2xl border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 relative overflow-hidden ${
+                          className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col justify-between gap-2 relative overflow-hidden ${
                             isSelected
-                              ? "border-[#e879a9] bg-[#e879a9]/15 ring-1 ring-[#e879a9]/35 shadow-sm"
-                              : "border-white/12 bg-white/[0.04] hover:border-white/30"
+                              ? "border-[#B84A39] bg-[#B84A39]/[0.06] ring-1 ring-[#B84A39]/30"
+                              : "border-[#E5DDD0] bg-[#FAF7F2] hover:border-[#C7BBA7]"
                           }`}
                         >
                           <div
@@ -744,14 +700,14 @@ export default function CreatePage() {
                             style={{ backgroundColor: env.accent }}
                           />
                           <div className="flex items-center justify-between gap-2 pl-2">
-                            <span className="text-xs font-bold text-white">
+                            <span className="text-xs font-semibold text-[#1C1917]">
                               {env.name}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-[#f5c7a9] bg-white/10 px-2 py-0.5 rounded-full border border-white/10 shrink-0">
+                            <span className="text-[10px] uppercase tracking-wider text-[#78716C] bg-[#EFE9DF] px-2 py-0.5 rounded-full shrink-0">
                               {env.era}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#b5add0] leading-snug pl-2">
+                          <p className="text-[11px] text-[#78716C] leading-snug pl-2">
                             {env.tagline}
                           </p>
                         </button>
@@ -767,7 +723,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("letter");
                     }}
-                    className="px-4 py-3.5 rounded-2xl border border-white/15 text-[#dfd9ee] hover:bg-white/10 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-xl border border-[#DED5C5] text-[#57534E] hover:bg-[#EFE9DF] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -778,9 +734,9 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("badges");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-gradient-to-r from-[#e879a9] via-[#c084fc] to-[#8b6eff] hover:brightness-110 text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-[0_10px_30px_rgba(139,110,255,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#B84A39] hover:bg-[#A03E2F] text-[#FFFDF9] rounded-xl text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Badges &amp; Wax Seal</span>
+                    <span>Seals &amp; Badges</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -790,16 +746,16 @@ export default function CreatePage() {
             {/* STEP 4: RADIO BADGES & WAX SEAL */}
             {activeStep === "badges" && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                      Enamel Badges (Pinned to Radio)
+                    <label className="text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                      Commemorative Badges
                     </label>
-                    <span className="text-xs font-semibold text-[#e879a9]">
+                    <span className="text-xs font-medium text-[#B84A39]">
                       {selectedBadges.length} selected
                     </span>
                   </div>
@@ -812,27 +768,27 @@ export default function CreatePage() {
                           key={badge.id}
                           type="button"
                           onClick={() => handleToggleBadge(badge.id)}
-                          className={`p-3 rounded-2xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
+                          className={`p-3 rounded-xl border text-left cursor-pointer transition-all flex items-center gap-3 ${
                             isSelected
-                              ? "border-[#e879a9] bg-[#e879a9]/15 shadow-xs"
-                              : "border-white/12 bg-white/[0.04] opacity-70 hover:opacity-100 hover:border-white/30"
+                              ? "border-[#B84A39] bg-[#B84A39]/[0.06]"
+                              : "border-[#E5DDD0] bg-[#FAF7F2] opacity-75 hover:opacity-100"
                           }`}
                         >
                           <div
-                            className={`w-9 h-9 rounded-full bg-gradient-to-br ${badge.color} flex items-center justify-center text-sm text-white shadow-sm border shrink-0`}
+                            className={`w-9 h-9 rounded-full bg-gradient-to-br ${badge.color} flex items-center justify-center text-sm text-white shadow-xs border shrink-0`}
                           >
                             <span>{badge.symbol}</span>
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-1">
-                              <h4 className="text-xs font-bold text-white truncate">
+                              <h4 className="text-xs font-semibold text-[#1C1917] truncate">
                                 {badge.name}
                               </h4>
                               {isSelected && (
-                                <Check className="w-3.5 h-3.5 text-[#f5c7a9] shrink-0" />
+                                <Check className="w-3.5 h-3.5 text-[#B84A39] shrink-0" />
                               )}
                             </div>
-                            <p className="text-[11px] text-[#b5add0] truncate">{badge.title}</p>
+                            <p className="text-[11px] text-[#78716C] truncate">{badge.title}</p>
                           </div>
                         </button>
                       );
@@ -840,9 +796,9 @@ export default function CreatePage() {
                   </div>
                 </div>
 
-                <div className="space-y-2.5 pt-3 border-t border-white/10">
-                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Molten Wax Signet
+                <div className="space-y-2.5 pt-3 border-t border-[#E5DDD0]">
+                  <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                    Wax Seal Signet
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {waxSeals.map((seal) => {
@@ -855,18 +811,18 @@ export default function CreatePage() {
                             sounds.playPop();
                             setWaxSealId(seal.id);
                           }}
-                          className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col items-center text-center gap-2 ${
+                          className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col items-center text-center gap-2 ${
                             isSelected
-                              ? "border-[#e879a9] bg-[#e879a9]/15 ring-1 ring-[#e879a9]/35 shadow-xs"
-                              : "border-white/12 bg-white/[0.04] hover:border-white/30"
+                              ? "border-[#B84A39] bg-[#B84A39]/[0.06] ring-1 ring-[#B84A39]/30"
+                              : "border-[#E5DDD0] bg-[#FAF7F2] hover:border-[#C7BBA7]"
                           }`}
                         >
                           <div
-                            className={`w-9 h-9 rounded-full bg-gradient-to-br ${seal.color} flex items-center justify-center text-sm text-amber-100 border border-white/20 shadow-sm`}
+                            className={`w-9 h-9 rounded-full bg-gradient-to-br ${seal.color} flex items-center justify-center text-sm text-amber-100 border border-black/15 shadow-xs`}
                           >
                             {seal.symbol}
                           </div>
-                          <span className="text-[11px] font-semibold text-white leading-tight">
+                          <span className="text-[11px] font-medium text-[#1C1917] leading-tight">
                             {seal.name}
                           </span>
                         </button>
@@ -882,7 +838,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("envelope");
                     }}
-                    className="px-4 py-3.5 rounded-2xl border border-white/15 text-[#dfd9ee] hover:bg-white/10 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-xl border border-[#DED5C5] text-[#57534E] hover:bg-[#EFE9DF] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -893,9 +849,9 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("lock");
                     }}
-                    className="flex-1 py-3.5 px-6 bg-gradient-to-r from-[#e879a9] via-[#c084fc] to-[#8b6eff] hover:brightness-110 text-white rounded-2xl text-xs uppercase tracking-[0.16em] font-bold shadow-[0_10px_30px_rgba(139,110,255,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3.5 px-6 bg-[#B84A39] hover:bg-[#A03E2F] text-[#FFFDF9] rounded-xl text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Configure Cipher Lock</span>
+                    <span>Configure Lock &amp; Send</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -905,13 +861,13 @@ export default function CreatePage() {
             {/* STEP 5: PUZZLE LOCK & PUBLISH */}
             {activeStep === "lock" && (
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-6"
               >
                 <div className="space-y-2.5">
-                  <label className="block text-xs uppercase tracking-[0.14em] font-bold text-[#f5c7a9]">
-                    Archival Lock Mechanism
+                  <label className="block text-xs uppercase tracking-[0.12em] font-semibold text-[#57534E]">
+                    Envelope Unlock Challenge
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {puzzles.map((p) => {
@@ -924,17 +880,17 @@ export default function CreatePage() {
                             sounds.playPop();
                             setPuzzle(p.id);
                           }}
-                          className={`p-4 rounded-2xl border text-left cursor-pointer transition-all flex flex-col gap-1.5 ${
+                          className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex flex-col gap-1.5 ${
                             isSelected
-                              ? "border-[#e879a9] bg-[#e879a9]/15 ring-1 ring-[#e879a9]/35 shadow-sm"
-                              : "border-white/12 bg-white/[0.04] hover:border-white/30"
+                              ? "border-[#B84A39] bg-[#B84A39]/[0.06] ring-1 ring-[#B84A39]/30"
+                              : "border-[#E5DDD0] bg-[#FAF7F2] hover:border-[#C7BBA7]"
                           }`}
                         >
-                          <span className="text-[10px] tracking-wider uppercase font-bold text-[#f5c7a9]">
+                          <span className="text-[10px] tracking-wider uppercase font-semibold text-[#B84A39]">
                             {p.category}
                           </span>
-                          <h4 className="text-xs font-bold text-white">{p.name}</h4>
-                          <p className="text-[11px] text-[#b5add0] leading-snug">
+                          <h4 className="text-xs font-semibold text-[#1C1917]">{p.name}</h4>
+                          <p className="text-[11px] text-[#78716C] leading-snug">
                             {p.description}
                           </p>
                         </button>
@@ -944,27 +900,27 @@ export default function CreatePage() {
                 </div>
 
                 {puzzle === "unscramble" && (
-                  <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/15 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-3">
                     <div className="space-y-1">
-                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[#f5c7a9]">
-                        Inscribed Clue Prompt
+                      <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#57534E]">
+                        Clue Prompt
                       </label>
                       <input
                         type="text"
-                        className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-black/25 text-white text-xs outline-none focus:border-[#e879a9]"
+                        className="w-full px-3.5 py-2 rounded-lg border border-[#DED5C5] bg-white text-[#1C1917] text-xs outline-none focus:border-[#B84A39]"
                         placeholder="e.g. The eternal promise between our hearts:"
                         value={puzzleQuestion}
                         onChange={(e) => setPuzzleQuestion(e.target.value)}
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[#f5c7a9]">
-                        Cipher Key Solution (A-Z)
+                      <label className="block text-[11px] uppercase tracking-wider font-semibold text-[#57534E]">
+                        Secret Word (A–Z)
                       </label>
                       <input
                         type="text"
                         maxLength={10}
-                        className="w-full px-3.5 py-2 rounded-xl border border-white/15 bg-black/25 text-white text-xs font-mono tracking-widest uppercase outline-none focus:border-[#e879a9] font-bold"
+                        className="w-full px-3.5 py-2 rounded-lg border border-[#DED5C5] bg-white text-[#1C1917] text-xs font-cyber-mono tracking-widest uppercase outline-none focus:border-[#B84A39] font-semibold"
                         placeholder="e.g. ALWAYS"
                         value={puzzleAnswer}
                         onChange={(e) =>
@@ -982,7 +938,7 @@ export default function CreatePage() {
                       sounds.playPop();
                       setActiveStep("badges");
                     }}
-                    className="px-4 py-4 rounded-2xl border border-white/15 text-[#dfd9ee] hover:bg-white/10 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-3.5 rounded-xl border border-[#DED5C5] text-[#57534E] hover:bg-[#EFE9DF] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -991,32 +947,32 @@ export default function CreatePage() {
                   <button
                     disabled={publishing}
                     onClick={handlePublish}
-                    className="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] hover:brightness-110 text-[#130d1e] text-xs uppercase tracking-[0.18em] font-bold shadow-[0_12px_35px_rgba(232,121,169,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3.5 px-6 rounded-xl bg-[#1C1917] hover:bg-[#332E2A] text-[#FAF7F2] text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {publishing ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Sealing in Molten Wax...</span>
+                        <span>Sealing Letter...</span>
                       </>
                     ) : (
-                      <span>Seal Letter &amp; Create Share Link</span>
+                      <span>Seal &amp; Generate Short Link</span>
                     )}
                   </button>
                 </div>
               </motion.div>
             )}
 
-            {/* Generated Link Box */}
+            {/* Generated Short Link Box */}
             {publishedUrl && (
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-5 rounded-2xl bg-white/[0.08] border border-[#e879a9]/50 space-y-3.5 shadow-lg"
+                className="p-5 rounded-xl bg-[#F4EFE6] border border-[#D8CBB8] space-y-3.5"
               >
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#f5c7a9]">
-                  <span>✦ Letter Sealed &amp; Ready</span>
-                  <span className="text-[11px] bg-white/10 text-white px-2.5 py-0.5 rounded-full border border-white/15">
-                    Shareable Link
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#3F624D]">
+                  <span>Letter Sealed &amp; Ready</span>
+                  <span className="text-[11px] bg-[#FFFDF9] text-[#57534E] px-2.5 py-0.5 rounded-full border border-[#DED5C5]">
+                    Short Link
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1024,11 +980,11 @@ export default function CreatePage() {
                     type="text"
                     readOnly
                     value={publishedUrl}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-white/15 bg-black/30 text-xs text-white font-mono outline-none"
+                    className="flex-1 px-3.5 py-2.5 rounded-lg border border-[#DED5C5] bg-[#FFFDF9] text-xs text-[#1C1917] font-cyber-mono outline-none"
                   />
                   <button
                     onClick={copyToClipboard}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e] text-xs tracking-wider uppercase font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-4 py-2.5 rounded-lg bg-[#B84A39] hover:bg-[#A03E2F] text-[#FFFDF9] text-xs tracking-wider uppercase font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? "Copied" : "Copy"}</span>
@@ -1040,45 +996,45 @@ export default function CreatePage() {
                     href={publishedUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#f5c7a9] hover:underline flex items-center gap-1.5"
+                    className="text-[#B84A39] hover:underline flex items-center gap-1.5"
                   >
-                    <span>Open Recipient Experience</span>
+                    <span>Open Recipient View</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
                   <a
                     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                      `A private correspondence has been sealed for your eyes: ${publishedUrl}`
+                      `I sealed a letter for you: ${publishedUrl}`
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/30 font-semibold transition-colors"
+                    className="px-3.5 py-1.5 rounded-full bg-[#3F624D] text-[#FFFDF9] hover:bg-[#324F3E] font-medium transition-colors"
                   >
-                    Share via WhatsApp 💬
+                    Share via WhatsApp
                   </a>
                 </div>
               </motion.div>
             )}
           </div>
 
-          {/* RIGHT: Frosted Aurora Preview Stage */}
+          {/* RIGHT: Warm Drafting Mat Preview Stage */}
           <div className="lg:col-span-5 lg:sticky lg:top-22 space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <span className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#f5c7a9]">
-                Live Studio Preview
+            <div className="flex items-center justify-between px-0.5">
+              <span className="text-[11px] tracking-[0.14em] uppercase font-semibold text-[#78716C]">
+                Live Preview
               </span>
 
-              <div className="flex items-center gap-1 p-1 bg-white/[0.06] rounded-full border border-white/15 text-xs">
+              <div className="flex items-center gap-1 p-1 bg-[#EFE9DF] rounded-full border border-[#E2D9C9] text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     sounds.playPop();
                     setPreviewTab("envelope");
                   }}
-                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-semibold ${
+                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-medium ${
                     previewTab === "envelope"
-                      ? "bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e]"
-                      : "text-[#cfc8e4] hover:text-white"
+                      ? "bg-[#1C1917] text-[#FAF7F2]"
+                      : "text-[#57534E] hover:text-[#1C1917]"
                   }`}
                 >
                   Envelope
@@ -1089,10 +1045,10 @@ export default function CreatePage() {
                     sounds.playPop();
                     setPreviewTab("letter");
                   }}
-                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-semibold ${
+                  className={`px-3.5 py-1 rounded-full transition-all cursor-pointer font-medium ${
                     previewTab === "letter"
-                      ? "bg-gradient-to-r from-[#e879a9] to-[#f5c7a9] text-[#130d1e]"
-                      : "text-[#cfc8e4] hover:text-white"
+                      ? "bg-[#1C1917] text-[#FAF7F2]"
+                      : "text-[#57534E] hover:text-[#1C1917]"
                   }`}
                 >
                   Radio &amp; Letter
@@ -1100,8 +1056,8 @@ export default function CreatePage() {
               </div>
             </div>
 
-            {/* Frosted Twilight Preview Canvas */}
-            <div className="w-full rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[460px] border border-white/15 shadow-2xl relative overflow-hidden dark-parchment-desk">
+            {/* Warm Drafting Mat Canvas */}
+            <div className="w-full rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[460px] border border-[#DDD3C3] relative overflow-hidden dark-parchment-desk">
               {previewTab === "envelope" ? (
                 <div className="relative z-10 w-full flex flex-col items-center">
                   <EnvelopeCard
@@ -1112,11 +1068,11 @@ export default function CreatePage() {
                     interactive={false}
                     previewMode={true}
                   />
-                  <div className="mt-5 text-center space-y-1 max-w-xs bg-white/[0.08] backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15">
-                    <span className="text-[11px] uppercase tracking-[0.15em] text-[#f5c7a9] font-bold block">
+                  <div className="mt-5 text-center space-y-1 max-w-xs bg-[#FFFDF9]/90 px-4 py-2.5 rounded-xl border border-[#E5DDD0] shadow-xs">
+                    <span className="text-[11px] uppercase tracking-[0.12em] text-[#B84A39] font-semibold block">
                       {currentEnvelope.name}
                     </span>
-                    <p className="text-xs text-[#dfd9ee] font-vintage-body italic">
+                    <p className="text-xs text-[#57534E] font-editorial-modern italic">
                       {currentEnvelope.tagline}
                     </p>
                   </div>

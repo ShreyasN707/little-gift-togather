@@ -1,8 +1,10 @@
-export async function triggerConfetti(options?: any) {
+import type { Options } from "canvas-confetti";
+
+export async function triggerConfetti(options?: Options) {
   if (typeof window === "undefined") return;
   try {
     const confettiModule = await import("canvas-confetti");
-    const confetti = confettiModule.default || (confettiModule as any);
+    const confetti = confettiModule.default;
     if (typeof confetti === "function") {
       confetti(options);
     }
